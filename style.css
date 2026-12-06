@@ -159,3 +159,8 @@ h1{display:flex;align-items:center;gap:8px}
 .box p.wm{font-family:Amiri,serif;font-size:19px;line-height:2.1;color:var(--ink);white-space:pre-line}
 .sg{font-family:Amiri,serif;font-size:20px;color:var(--a);margin:10px 0 4px}
 #wl .test{margin-top:12px}
+
+.app{padding:10px 16px 10px}
+header{padding:8px 2px 10px}
+.ring{width:min(190px,23dvh);height:min(190px,23dvh)}
+.ring b{font-size:min(42px,5.4dvh)}
