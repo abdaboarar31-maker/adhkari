@@ -1,5 +1,5 @@
 importScripts("adhkar.js");
-var C="adhkar-v11",FC="adhkar-fonts",F=["./","index.html","style.css","app.js","adhkar.js","manifest.json","icon-192.png","icon-512.png","logo.png","mark.png"];
+var C="adhkar-v14",FC="adhkar-fonts",F=["./","index.html","style.css","app.js","adhkar.js","manifest.json","icon-192.png","icon-512.png","logo.png","mark.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(x){return x.addAll(F.map(function(u){return new Request(u,{cache:"reload"})}))}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x!==FC&&x!=="adhkar-set"}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){var q=e.request;if(q.method!=="GET")return;var u=new URL(q.url);
