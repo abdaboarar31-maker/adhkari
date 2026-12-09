@@ -3,6 +3,8 @@ var VER="1.5",NOTE="إضافة سورة الملك وترتيب أذكار ال�
 var WEL="اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وأجره عنّي وعن جميع أموات المسلمين.\nنسأل الله أن ينفع به، ولا تنسونا من صالح دعائكم.",WSIGN="عبد أبو عرار";
 var HAD=false,K=["morning","evening","sleep"],c="morning",i=0,n=0,S={},T="auto",dev="x",mq=matchMedia("(prefers-color-scheme:dark)");
 function $(x){return document.getElementById(x)}
+var hp=document.createElement("label"),hi=document.createElement("input");hp.style.display="none";hp.setAttribute("aria-hidden","true");hi.type="checkbox";hi.setAttribute("switch","");hp.appendChild(hi);document.body.appendChild(hp);
+function hap(done){try{if(navigator.vibrate){navigator.vibrate(done?[25,40,25]:12);return}hp.click()}catch(e){}}
 try{S=JSON.parse(localStorage.getItem("adhkar")||"{}");T=localStorage.getItem("adhkar-theme")||"auto";dev=localStorage.getItem("adhkar-dev");HAD=!!dev;if(!dev){dev=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("adhkar-dev",dev)}}catch(e){S=S||{};dev=dev||"x"}
 K.forEach(function(k){S[k]=S[k]||{t:D[k].t,on:true}});
 var q=location.search.match(/c=(\w+)/);if(q&&D[q[1]])c=q[1];else{var nb=1e9,nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();K.forEach(function(k){var p=S[k].t.split(":"),d=Math.abs(nm-(+p[0]*60+ +p[1]));d=Math.min(d,1440-d);if(d<nb){nb=d;c=k}})}
@@ -20,7 +22,7 @@ function ch(){S[k].t=p2(+$("hs").value)+":"+p2(+$("ms").value);save()}
 $("hs").onchange=ch;$("ms").onchange=ch;$("on").onchange=function(){S[k].on=this.checked;save()}}
 $("tabs").innerHTML=K.map(function(k){return '<button class="tab" role="tab" data-k="'+k+'">'+D[k].n+'</button>'}).join("");
 $("tabs").onclick=function(e){var k=e.target.dataset.k;if(k){c=k;i=0;n=0;show();rs()}};
-$("ring").onpointerdown=function(){var rg=$("ring");rg.classList.remove("rj");void rg.offsetWidth;rg.classList.add("rj");var d=D[c].l[i];if(n<d[1])n++;if(navigator.vibrate)navigator.vibrate(15);show();if(n>=d[1]&&i<D[c].l.length-1)setTimeout(function(){i++;n=0;show()},450)};
+$("ring").onclick=function(){var d=D[c].l[i];if(n<d[1])n++;hap(n>=d[1]);show();if(n>=d[1]&&i<D[c].l.length-1)setTimeout(function(){i++;n=0;show()},450)};
 $("nx").onclick=function(){if(i<D[c].l.length-1){i++;n=0;show()}};
 $("pv").onclick=function(){if(i>0){i--;n=0;show()}};
 var R=document.documentElement,TI={auto:"◐",light:"☀",dark:"☾"},TL={auto:"تلقائي حسب الهاتف",light:"الوضع النهاري",dark:"الوضع الليلي"};
