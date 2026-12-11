@@ -1,0 +1,25 @@
+.view{display:none;flex:1;min-height:0;flex-direction:column;gap:10px;overflow-y:auto;padding:2px 0 6px}
+.view.on{display:flex}
+#v-adhkar{overflow:hidden;gap:0}
+.cd{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;text-align:center;color:var(--ink);font:500 15px Tajawal}
+.cd small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.hero h2{font:700 28px Amiri;color:var(--a);margin:6px 0}
+.hero b{display:block;font:700 38px Tajawal;direction:ltr}
+.bar{height:10px;background:var(--line);border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);border-radius:9px;transition:width .4s}
+.go{cursor:pointer;background:var(--a2)}.go span{font:700 20px Amiri}
+.pr,.ck{display:flex;justify-content:space-between;align-items:center}
+.pr b{direction:ltr}.pr.nxt{border-color:var(--a);background:var(--a2)}
+.ck{cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--a)}
+.qb{height:80px;display:flex;align-items:center;justify-content:center}
+#qa{font-size:54px;color:var(--a);transition:transform .3s}
+.tbtn{display:block;width:130px;height:130px;border-radius:50%;border:0;margin:10px auto;background:var(--a);color:var(--on);font:700 40px Tajawal;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.tbtn:active{transform:scale(.94)}
+.tg{display:flex;gap:6px;justify-content:center}
+.tg button,.ic2,.dl{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 14px;font:500 14px Tajawal}
+.tg .on,.ic2{background:var(--a);color:var(--on);border-color:var(--a)}
+#mt,#mc{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:16px Tajawal;-webkit-user-select:text;user-select:text}
+.it p{font:21px/2 Amiri}.ir{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.bn{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px;margin-top:8px}
+.bn button{border:0;background:none;color:var(--mute);font:500 11px Tajawal;padding:6px 0;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bn button span{font-size:18px}.bn .on{background:var(--a2);color:var(--a)}
