@@ -1,6 +1,6 @@
 var W="https://adhkar-push.abdcode.workers.dev",V="BAOAcp9wpG9eMNft_BFzXL3rvb6jD0ZoaPYYfLbHMjOzjmecMUrQnOGlnBRGlxs5JY0cOvBVhUsl7PuEFkr_fsk";
 var VER="1.5",NOTE="إضافة سورة الملك وترتيب أذكار النوم.",SITE="https://abdcode.pages.dev",CH="";
-var WEL="اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وأجره عنّي وعن جميع أموات المسلمين.\nنسأل الله أن ينفع به، ولا تنسونا من صالح دعائكم.",WSIGN="عبد أبو عرار";
+var WEL="اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وأجره عنّي وعن جميع أموات المسلمين.\nنسأل الله أن ينفع به، ولا تنسونا من صالح دعائكم.",WSIGN="A.CD";
 var HAD=false,K=["morning","evening","sleep"],c="morning",i=0,n=0,S={},T="auto",dev="x",mq=matchMedia("(prefers-color-scheme:dark)");
 function $(x){return document.getElementById(x)}
 var hp=document.createElement("label"),hi=document.createElement("input");hp.style.display="none";hp.setAttribute("aria-hidden","true");hi.type="checkbox";hi.setAttribute("switch","");hp.appendChild(hi);document.body.appendChild(hp);
