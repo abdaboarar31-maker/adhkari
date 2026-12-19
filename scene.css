@@ -116,3 +116,6 @@ body[data-v="beads"] #ix{display:none}body[data-v="beads"] #rz{display:flex}
 body[data-c="morning"] .ring{--a:#e3a935}body[data-c="evening"] .ring{--a:#c4566b}body[data-c="sleep"] .ring{--a:#5b52c9}
 #v-adhkar.on{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px}
 .nb{padding:0}
+
+/* الحاسوب: التطبيق في عمود بمقاس الهاتف */
+@media (min-width:600px){#scene{left:50%;right:auto;width:480px;margin-left:-240px;box-shadow:0 0 60px rgba(0,0,0,.45)}.box{max-width:480px}}
