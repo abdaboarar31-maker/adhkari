@@ -119,3 +119,10 @@ body[data-c="morning"] .ring{--a:#e3a935}body[data-c="evening"] .ring{--a:#c4566
 
 /* الحاسوب: التطبيق في عمود بمقاس الهاتف */
 @media (min-width:600px){#scene{left:50%;right:auto;width:480px;margin-left:-240px;box-shadow:0 0 60px rgba(0,0,0,.45)}.box{max-width:480px}}
+
+/* نافذة التثبيت */
+#iv .lg2 img{width:76px;height:76px;border-radius:19px}#iv p{font-size:16px;color:#fff}
+#il{list-style:none;counter-reset:n;padding:0;margin:12px 0 4px;display:grid;gap:8px;text-align:right}
+#il li{counter-increment:n;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.7}
+#il li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:#ffd88a;color:#173530;font-weight:600;display:grid;place-items:center}
+.lt{width:100%;min-height:46px;margin-top:8px;border:0;background:none;color:var(--mute);font-size:15px;cursor:pointer}

@@ -72,6 +72,20 @@ function pop(id,v){$(id).classList.toggle("on",!!v);$(id).setAttribute("aria-hid
 function isOn(id){return $(id).classList.contains("on")}
 function get(k){try{return localStorage.getItem(k)}catch(e){return "1"}}
 function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+// التثبيت على الشاشة الرئيسية
+var IP=null,SA=matchMedia("(display-mode: standalone)").matches||!!navigator.standalone,UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1),MOB=IOS||/Android/.test(UA);
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();IP=e;if(isOn("iv"))face()});
+addEventListener("appinstalled",function(){IP=null;pop("iv",0);st("ثُبّت التطبيق. افتحه من الشاشة الرئيسية.")});
+function steps(){if(/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly/i.test(UA))return["افتح قائمة هذه الصفحة «⋯».","اختر «فتح في المتصفح».","أعد الضغط على «تثبيت التطبيق»."];
+if(IOS)return["اضغط زر المشاركة في المتصفح (مربع يخرج منه سهم)، وقد تجده داخل «⋯».","اختر «إضافة إلى الشاشة الرئيسية».","اضغط «إضافة»، ثم افتح التطبيق من أيقونته."];
+return["افتح قائمة المتصفح «⋮».","اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","افتح التطبيق من أيقونته."]}
+function face(){var m=!IP;$("it").textContent=m?"أضف التطبيق إلى شاشتك في ثلاث خطوات:":"ثبّت التطبيق على جهازك بضغطة واحدة، مجانًا.";$("il").hidden=!m;$("il").innerHTML=steps().map(function(x){return "<li>"+x+"</li>"}).join("");$("ib").hidden=m}
+function invite(f){if(SA||!f&&(!MOB||/[?&]c=/.test(location.search)||Date.now()-(+get("adhkar-inv")||0)<864e5))return false;face();pop("iv",1);return true}
+$("ib").onclick=function(){if(!IP)return;IP.prompt();IP.userChoice.then(function(){IP=null;face()})};
+$("ic").onclick=function(){put("adhkar-inv",Date.now());pop("iv",0);start()};
+$("ins").hidden=SA;$("ins").onclick=function(){pop("ms2",0);invite(1)};
+$("shr").onclick=function(){var d={title:"أذكاري",text:"تطبيق أذكاري: أذكار الصباح والمساء والنوم، صدقة جارية عن أموات المسلمين.",url:"https://adhkari.abdcd.com/"};
+if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){st("نُسخ الرابط: adhkari.abdcd.com")},function(){st(d.url)});else st(d.url)};
 function showUp(){var o=get("adhkar-ver");if(o===VER){ask();return}
 if(o||HAD){$("un").textContent=NOTE;$("uv").textContent="الإصدار "+VER;pop("up",1);$("uo").onclick=function(){put("adhkar-ver",VER);pop("up",0)}}else put("adhkar-ver",VER)}
 // طلب التقييم: مرة واحدة فقط، بعد يوم من أول استخدام، لمن لم يقيّم
@@ -83,4 +97,5 @@ $("ao").onclick=function(){if(!v){st("اختر عدد النجوم أولًا.")
 $("ax").onclick=function(){pop("aq",0)};put("adhkar-asked","1");pop("aq",1)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(ask,1500)});
 // رسالة الصدقة الجارية: أول مرة يُفتح فيها التطبيق
-setTimeout(function(){if(get("adhkar-welcome2"))showUp();else{$("wm").textContent=WEL;pop("wl",1);$("wo").onclick=function(){put("adhkar-welcome2","1");pop("wl",0);showUp()}}},600);
+function start(){if(get("adhkar-welcome2"))showUp();else{$("wm").textContent=WEL;pop("wl",1);$("wo").onclick=function(){put("adhkar-welcome2","1");pop("wl",0);showUp()}}}
+setTimeout(function(){if(!invite())start()},900);
