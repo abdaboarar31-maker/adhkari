@@ -54,7 +54,7 @@ $("v-home").addEventListener("click",function(e){var b=e.target.closest("button"
 function sheet(id,v){$(id).classList.toggle("on",v);$(id).setAttribute("aria-hidden",v?"false":"true")}
 $("mr").onclick=function(){sheet("ms2",true)};$("mx").onclick=function(){sheet("ms2",false)};
 $("ms2").onclick=function(e){var b=e.target.closest("[data-v]");if(b){sheet("ms2",false);go(b.dataset.v)}else if(e.target===this)sheet("ms2",false)};
-$("bk").onclick=function(){go("home")};$("enh").onclick=function(){sheet("bl",true)};$("bx").onclick=function(){sheet("bl",false)};$("bl").onclick=function(e){if(e.target===this)sheet("bl",false)};
+$("bk").onclick=function(){if(document.body.dataset.v=="card")cardBack();else go("home")};$("enh").onclick=function(){sheet("bl",true)};$("bx").onclick=function(){sheet("bl",false)};$("bl").onclick=function(e){if(e.target===this)sheet("bl",false)};
 
 // المسبحة
 var TX=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ"],TS={n:0,g:33,p:0},SL=[],BE=[];

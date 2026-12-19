@@ -1,5 +1,5 @@
 importScripts("adhkar.js");
-var C="adhkar-v25",FC="adhkar-fonts",F=["./","style.css","app.js","extra.js","extra.css","adhkar.js","manifest.json","icon-192.png","icon-512.png","logo.png","scene.js","scene.css","bead0.webp","bead1.webp","bead2.webp","bead3.webp","cloth.jpg","land-day.webp","land-gold.webp","land-night.webp","mark.webp","moon.webp","sky-day.jpg","sky-night.jpg","sky-rise.jpg","sky-set.jpg","sun-disc.webp","sun-high.jpg","sun-low.jpg","tassel.webp"];
+var C="adhkar-v26",FC="adhkar-fonts",F=["./","style.css","app.js","extra.js","extra.css","dua.js","card-set.jpg","card-night.jpg","card-beads.jpg","adhkar.js","manifest.json","icon-192.png","icon-512.png","logo.png","scene.js","scene.css","bead0.webp","bead1.webp","bead2.webp","bead3.webp","cloth.jpg","land-day.webp","land-gold.webp","land-night.webp","mark.webp","moon.webp","sky-day.jpg","sky-night.jpg","sky-rise.jpg","sky-set.jpg","sun-disc.webp","sun-high.jpg","sun-low.jpg","tassel.webp"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(x){return x.addAll(F.map(function(u){return new Request(u,{cache:"reload"})}))}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x!==FC&&x!=="adhkar-set"}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){var q=e.request;if(q.method!=="GET")return;var u=new URL(q.url);
@@ -13,6 +13,9 @@ var n=new Date(),m=n.getHours()*60+n.getMinutes(),best="morning",bd=1e9;
 Object.keys(D).forEach(function(k){if(S[k]&&S[k].on===false)return;var t=(S[k]&&S[k].t)||D[k].t,p=t.split(":"),d=Math.abs(m-(+p[0]*60+ +p[1]));d=Math.min(d,1440-d);if(d<bd){bd=d;best=k}});return best}).catch(function(){return "morning"})}
 // إشعار تذكير واحد لكل وقت، دون نص الذكر
 function remind(k){return self.registration.showNotification("حان وقت "+D[k].n,{body:"اضغط هنا لفتح الأذكار وقراءتها.",tag:"adhkar-"+k,lang:"ar",dir:"rtl",icon:"icon-192.png",badge:"icon-192.png",data:{k:k}})}
-self.addEventListener("push",function(e){var p=null;try{p=e.data&&e.data.json()}catch(x){}e.waitUntil(p&&D[p.k]?remind(p.k):pick().then(remind))});
+// تذكير الدعاء: الاسم من هذا الجهاز، ولا يمر بالخادم
+function duaPush(){return caches.open("adhkar-set").then(function(x){return x.match("/adhkar-dua")}).then(function(r){return r?r.json():{}}).catch(function(){return{}}).then(function(u){var t=u.d=="friday"?"دعاء الجمعة":"دعاء اليوم";
+return self.registration.showNotification(t+(u.n?" لـ«"+u.n+"»":"")+" جاهز",{body:"اضغط هنا لعرضه ومشاركته.",tag:"adhkar-dua",lang:"ar",dir:"rtl",icon:"icon-192.png",badge:"icon-192.png",data:{u:"./?v=dua"}})})}
+self.addEventListener("push",function(e){var p=null;try{p=e.data&&e.data.json()}catch(x){}e.waitUntil(p&&p.k=="dua"?duaPush():p&&D[p.k]?remind(p.k):pick().then(remind))});
 self.addEventListener("notificationclick",function(e){e.notification.close();var k=(e.notification.data||{}).k||"morning";
 e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(function(l){var d=e.notification.data||{},u=d.u||"./?c="+k;if(l.length){l[0].navigate(u);return l[0].focus()}return clients.openWindow(u)}))});

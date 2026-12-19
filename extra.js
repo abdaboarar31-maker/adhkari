@@ -58,8 +58,8 @@ $("v-mine").onclick=function(e){var t=e.target,b=t.closest("button"),M;if(!b)ret
 if(b.id=="ma"){var x=$("mt").value.trim();if(!x){st("اكتب نص الذكر أولًا.");return}M=ld("mine",[]);M.push({t:x,c:Math.max(1,Math.min(1000,+$("mc").value||1)),n:0});sv("mine",M);mn()}
 else if(b.dataset.d!=null){M=ld("mine",[]);M.splice(+b.dataset.d,1);sv("mine",M);mn()}
 else if(b.dataset.i!=null){M=ld("mine",[]);var m=M[+b.dataset.i];m.n=m.n<m.c?m.n+1:0;sv("mine",M);b.textContent=m.n+" / "+m.c;hap(m.n==m.c)}};
-var V=["home","adhkar","prayer","mine","track","beads"],NM={prayer:"مواقيت الصلاة",mine:"أذكاري الخاصة",track:"مهام يومية",beads:"المسبحة"},F={home:function(){paint();taskLine()},prayer:pr,mine:mn,track:tk,beads:function(){beads()}};
-window.go=function(v){document.body.dataset.v=v;V.forEach(function(x){$("v-"+x).classList.toggle("on",x==v)});$("ttl").textContent=NM[v]||(v=="adhkar"?D[c].n:"");if(F[v])F[v]();fit()};
+var V=["home","adhkar","prayer","mine","track","beads","dua","card"],NM={dua:"دعاء باسم شخص",card:" ",prayer:"مواقيت الصلاة",mine:"أذكاري الخاصة",track:"مهام يومية",beads:"المسبحة"},F={home:function(){paint();taskLine()},prayer:pr,mine:mn,track:tk,beads:function(){beads()},dua:function(){duaView()},card:function(){cardView()}};
+window.go=function(v){document.body.dataset.v=v;V.forEach(function(x){$("v-"+x).classList.toggle("on",x==v)});$("ttl").textContent=NM[v]||(v=="adhkar"?D[c].n:"");if(F[v])F[v]();fit();shareBtn()};
 setInterval(function(){if(cur&&$("hc")&&document.body.dataset.v=="prayer"){if(cur.t<=new Date())pr();else $("hc").textContent=cd(cur.t)}},1000);
-go(/[?&]c=/.test(location.search)?"adhkar":"home");paint();
+if(/[?&]v=dua/.test(location.search))duaOpen();else go(/[?&]c=/.test(location.search)?"adhkar":"home");paint();
 })();

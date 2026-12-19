@@ -1,5 +1,5 @@
 var W="https://adhkar-push.abdcode.workers.dev",V="BAOAcp9wpG9eMNft_BFzXL3rvb6jD0ZoaPYYfLbHMjOzjmecMUrQnOGlnBRGlxs5JY0cOvBVhUsl7PuEFkr_fsk";
-var VER="2.0",NOTE="شكل جديد: صورة حقيقية خلف الشاشة، وشمس تشرق وتغرب وقمر حسب الوقت، ومسبحة حقيقية الشكل، وأذكار بعد الصلاة، ومهام يومية.";
+var VER="2.1",NOTE=["<b>مشاركة الذكر صورة</b>افتح أي ذكر، واضغط زر المشاركة الأصفر في أعلى الشاشة.","<b>دعاء باسم شخص</b>اضغط «دعاء باسم شخص» في الصفحة الرئيسية، واختر لمن الدعاء، واكتب الاسم، ثم شارك الصورة.","<b>تذكير بالدعاء</b>اختر «كل يوم» أو «كل جمعة»، وفعّل الإشعارات من زر الجرس."];
 var WEL="اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وأجره عنّي وعن جميع أموات المسلمين.\nنسأل الله أن ينفع به، ولا تنسونا من صالح دعائكم.";
 var HAD=false,K=["morning","evening","sleep"],c="morning",i=0,n=0,S={},dev="x";
 function $(x){return document.getElementById(x)}
@@ -10,7 +10,7 @@ K.forEach(function(k){S[k]=S[k]||{t:D[k].t,on:true}});
 var q=location.search.match(/c=(\w+)/);if(q&&D[q[1]])c=q[1];else{var nb=1e9,nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();K.forEach(function(k){var p=S[k].t.split(":"),d=Math.abs(nm-(+p[0]*60+ +p[1]));d=Math.min(d,1440-d);if(d<nb){nb=d;c=k}})}
 function st(t){var e=$("st");e.textContent=t;e.classList.add("on");clearTimeout(st.t);st.t=setTimeout(function(){e.classList.remove("on")},3500)}
 function save(){try{localStorage.setItem("adhkar",JSON.stringify(S))}catch(e){}sync()}
-function show(){var d=D[c].l[i];document.body.dataset.c=c;if(document.body.dataset.v=="adhkar")$("ttl").textContent=D[c].n;$("tx").textContent=d[0];$("sr").textContent=d[2].charAt(0)=="*"?d[2].slice(1):"يُقال "+d[2];$("cn").textContent=ar(n);$("ct").textContent="من "+ar(d[1]);$("ix").textContent=ar(i+1)+" من "+ar(D[c].l.length);var Z=d[0].length;$("tx").style.fontSize=Z<45?"42px":Z<120?"34px":Z<280?"28px":"24px";$("sp").innerHTML=D[c].l.map(function(x,q){return "<i"+(q<=i?' class="on"':"")+"></i>"}).join("");$("wt").style.transform="translateY("+(120-130*(n/d[1]))+"px)";$("tx").parentNode.scrollTop=0;
+function show(){var d=D[c].l[i];document.body.dataset.c=c;if(document.body.dataset.v=="adhkar")$("ttl").textContent=D[c].n;$("tx").textContent=d[0];$("sr").textContent=d[2].charAt(0)=="*"?d[2].slice(1):"يُقال "+d[2];$("cn").textContent=ar(n);$("ct").textContent="من "+ar(d[1]);$("ix").textContent=ar(i+1)+" من "+ar(D[c].l.length);var Z=d[0].length;$("tx").style.fontSize=Z<45?"42px":Z<120?"34px":Z<280?"28px":"24px";$("sp").innerHTML=D[c].l.map(function(x,q){return "<i"+(q<=i?' class="on"':"")+"></i>"}).join("");$("wt").style.transform="translateY("+(120-130*(n/d[1]))+"px)";$("tx").parentNode.scrollTop=0;if(window.shareBtn)shareBtn();
 Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",b.dataset.k==c)})}
 var HR={morning:[3,4,5,6,7,8,9,10,11],evening:[12,13,14,15,16,17,18,19,20,21],sleep:[20,21,22,23,0,1,2,3]};
 function p2(n){return (n<10?"0":"")+n}
@@ -31,7 +31,7 @@ function b64(s){var p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+"
 function sync(){if(!navigator.serviceWorker)return;
 try{caches.open("adhkar-set").then(function(x){x.put("/adhkar-settings",new Response(JSON.stringify(S)))})}catch(e){}
 navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){
-if(s&&W.indexOf("YOUR")<0)fetch(W+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,sub:s,settings:S,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})}).catch(function(){})}).catch(function(){})}
+if(s&&W.indexOf("YOUR")<0)fetch(W+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,sub:s,settings:Object.assign({},S,window.duaSet?duaSet():{}),tz:Intl.DateTimeFormat().resolvedOptions().timeZone})}).catch(function(){})}).catch(function(){})}
 $("en").onclick=async function(){
 var b=$("en");b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
 if(!("Notification" in window)||!("PushManager" in window)){st("أضف البرنامج إلى الشاشة الرئيسية ثم افتحه من الأيقونة لتفعيل الإشعارات.");return}
@@ -80,14 +80,14 @@ function steps(){if(/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly/i.test(UA))ret
 if(IOS)return["اضغط زر المشاركة في المتصفح (مربع يخرج منه سهم)، وقد تجده داخل «⋯».","اختر «إضافة إلى الشاشة الرئيسية».","اضغط «إضافة»، ثم افتح التطبيق من أيقونته."];
 return["افتح قائمة المتصفح «⋮».","اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","افتح التطبيق من أيقونته."]}
 function face(){var m=!IP;$("it").textContent=m?"أضف التطبيق إلى شاشتك في ثلاث خطوات:":"ثبّت التطبيق على جهازك بضغطة واحدة، مجانًا.";$("il").hidden=!m;$("il").innerHTML=steps().map(function(x){return "<li>"+x+"</li>"}).join("");$("ib").hidden=m}
-function invite(f){if(SA||!f&&(!MOB||/[?&]c=/.test(location.search)||Date.now()-(+get("adhkar-inv")||0)<864e5))return false;face();pop("iv",1);return true}
+function invite(f){if(SA||!f&&(!MOB||/[?&](c|v)=/.test(location.search)||Date.now()-(+get("adhkar-inv")||0)<864e5))return false;face();pop("iv",1);return true}
 $("ib").onclick=function(){if(!IP)return;IP.prompt();IP.userChoice.then(function(){IP=null;face()})};
 $("ic").onclick=function(){put("adhkar-inv",Date.now());pop("iv",0);start()};
 $("ins").hidden=SA;$("ins").onclick=function(){pop("ms2",0);invite(1)};
 $("shr").onclick=function(){var d={title:"أذكاري",text:"تطبيق أذكاري: أذكار الصباح والمساء والنوم، صدقة جارية عن أموات المسلمين.",url:"https://adhkari.abdcd.com/"};
 if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){st("نُسخ الرابط: adhkari.abdcd.com")},function(){st(d.url)});else st(d.url)};
 function showUp(){var o=get("adhkar-ver");if(o===VER){ask();return}
-if(o||HAD){$("un").textContent=NOTE;$("uv").textContent="الإصدار "+VER;pop("up",1);$("uo").onclick=function(){put("adhkar-ver",VER);pop("up",0)}}else put("adhkar-ver",VER)}
+if(o||HAD){$("un").innerHTML=NOTE.map(function(x){return "<li><span>"+x+"</span></li>"}).join("");$("uv").textContent="الإصدار "+VER;pop("up",1);$("uo").onclick=function(){put("adhkar-ver",VER);pop("up",0)}}else put("adhkar-ver",VER)}
 // طلب التقييم: مرة واحدة فقط، بعد يوم من أول استخدام، لمن لم يقيّم
 if(!get("adhkar-first"))put("adhkar-first",Date.now());
 function ask(){if(RT||get("adhkar-asked")||Date.now()-get("adhkar-first")<864e5||document.body.dataset.v!="home"||document.querySelector(".sheet.on"))return;
