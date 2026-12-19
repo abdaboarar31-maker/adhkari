@@ -33,7 +33,7 @@ $("m-o").style.filter="sepia("+(.75*(1-cl(s1/.7))).toFixed(2)+") brightness("+(1
 var dp=mix(mix([24,62,70],[52,38,48],gold),[9,22,32],dark).join(",");
 $("veil").style.background="linear-gradient(rgba(6,20,34,.46),rgba(6,20,34,.24) 25%,rgba(6,20,34,0) 39%)";
 $("fade").style.background="linear-gradient(rgba("+dp+",0) 440px,rgba("+dp+",.8) 530px,rgb("+dp+") 605px)";
-$("scene").style.backgroundColor=document.body.style.backgroundColor=document.documentElement.style.backgroundColor="rgb("+dp+")";
+$("scene").style.backgroundColor="rgb("+dp+")";DP=dp;tint();
 var ph=m<up-75||m>dn+50?"night":m<up+100?"rise":m<dn-75?"day":"set",as=mins(t[3]),fj=mins(t[0]);
 var k=m<fj||m>dn+150?"sleep":m<up+240?"morning":m<as?"prayer":"evening";
 $("vt").textContent=VS[ph][0];$("vr2").textContent=VS[ph][1];$("nw").dataset.k=k;$("nn").textContent=D[k].n;
@@ -41,7 +41,12 @@ $("ck").textContent=((now.getHours()%12)||12)+":"+(m%60<10?"0":"")+m%60;
 try{$("dt").textContent=new Intl.DateTimeFormat("ar-u-nu-latn",{weekday:"long"}).format(now)+"، "+new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long"}).format(now)}catch(e){$("dt").textContent=""}
 if(last!==ph){last=ph;fit()}};
 // يبقى الجبل فوق البطاقة على كل مقاسات الشاشات
-window.fit=function(){var w=$("scene").clientWidth||innerWidth,h=$("scene").clientHeight||innerHeight,c=$("nw").getBoundingClientRect().top;
+// لون ما تحت الصفحة: يطابق أسفل كل صفحة حتى يمتد إلى آخر الشاشة على الآيفون
+var DP="24,48,63";function tint(){var v=document.body.dataset.v,c=String(DP).split(",").map(Number);
+if(v=="beads")c=[171,167,158];else if(v!="home")c=c.map(function(x,i){return Math.round(x*.33+[7,20,30][i]*.67)});
+document.body.style.backgroundColor=document.documentElement.style.backgroundColor="rgb("+c.join(",")+")"}
+window.tint=tint;
+window.fit=function(){tint();var w=$("scene").clientWidth||innerWidth,h=$("scene").clientHeight||innerHeight,c=$("nw").getBoundingClientRect().top;
 if(document.body.dataset.v=="home"&&c>0)fit.c=c;c=fit.c||h*.59;var s=Math.max(w/390,c/495);$("stage").style.transform="translateY("+Math.min(0,c-495*s).toFixed(1)+"px) scale("+s.toFixed(4)+")";
 var b=$("bw");if(b.clientHeight){var z=Math.min(b.clientWidth/390,b.clientHeight/590);$("bs").style.transform="scale("+z.toFixed(4)+")"}};
 window.openSet=function(k){c=k;i=0;n=0;show();go("adhkar")};

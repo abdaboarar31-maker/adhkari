@@ -11,7 +11,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffd
 .app{position:relative;z-index:1}
 .box,.toast{background:var(--pane)}
 
-#scene{position:fixed;inset:0;overflow:hidden;background:#18303f;z-index:0;direction:ltr;pointer-events:none}
+#scene{position:fixed;inset:0 0 -90px;overflow:hidden;background:#18303f;z-index:0;direction:ltr;pointer-events:none}
 #stage{position:absolute;left:50%;top:0;width:390px;height:844px;margin-left:-195px;transform-origin:50% 0}
 #stage img,#stage svg,#stage i{position:absolute;left:0;top:0;display:block;max-width:none}
 #stage .sky{width:390px;height:500px}#stage .land{width:390px;height:620px}
@@ -126,3 +126,6 @@ body[data-c="morning"] .ring{--a:#e3a935}body[data-c="evening"] .ring{--a:#c4566
 #il li{counter-increment:n;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.7}
 #il li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:#ffd88a;color:#173530;font-weight:600;display:grid;place-items:center}
 .lt{width:100%;min-height:46px;margin-top:8px;border:0;background:none;color:var(--mute);font-size:15px;cursor:pointer}
+
+/* امتداد النوافذ السفلية إلى آخر الشاشة على الآيفون */
+.sheet{box-shadow:0 90px 0 rgba(0,0,0,.45)}.sheet .box{box-shadow:0 90px 0 var(--pane)}
