@@ -169,3 +169,5 @@ header{padding:8px 2px 10px}
 
 @keyframes rj{0%{transform:none}20%{transform:translate(-3px,1px) rotate(-1.6deg) scale(.98)}45%{transform:translate(3px,-1px) rotate(1.6deg)}70%{transform:translate(-2px,1px) rotate(-.8deg)}100%{transform:none}}
 .ring.rj{animation:rj .3s ease-out}
+
+.box p.cp{font-size:10.5px;letter-spacing:.3px;opacity:.85}
