@@ -65,7 +65,9 @@ if(!r.ok)throw "تعذّر إرسال التقييم، حاول مرة أخرى.
 RT={s:RV,m:m,n:n,c:(RT&&RT.c)||Date.now(),e:ed?1:0};try{localStorage.setItem("adhkar-rating",JSON.stringify(RT))}catch(e){}
 rl();g.className="rsg ok";g.textContent=ed?"✓ تم تعديل تقييمك":"✓ تم إرسال تقييمك";if(isOn("aq")){pop("aq",0);st("تم إرسال تقييمك، شكرًا لك.")}}).catch(function(e){if(isOn("aq"))st(typeof e=="string"?e:"تعذّر الاتصال، تحقق من الإنترنت.");g.className="rsg er";g.textContent=typeof e=="string"?e:"تعذّر الاتصال، تحقق من الإنترنت."}).then(function(){b.disabled=false;b.textContent="إرسال التقييم"})};
 rl();
-document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});
+function hello(){try{var l=+get("adhkar-hello")||0;if(Date.now()-l<216e5)return;put("adhkar-hello",Date.now());fetch(W+"/hello",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,v:VER,sa:(navigator.standalone||matchMedia("(display-mode: standalone)").matches)?1:0})}).catch(function(){})}catch(e){}}
+hello();
+document.addEventListener("visibilitychange",function(){if(!document.hidden){sync();hello()}});
 show();rs();
 if("Notification" in window&&Notification.permission==="granted")ok();
 function pop(id,v){$(id).classList.toggle("on",!!v);$(id).setAttribute("aria-hidden",v?"false":"true")}
@@ -80,7 +82,11 @@ function steps(){if(/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly/i.test(UA))ret
 if(IOS)return["اضغط زر المشاركة في المتصفح (مربع يخرج منه سهم)، وقد تجده داخل «⋯».","اختر «إضافة إلى الشاشة الرئيسية».","اضغط «إضافة»، ثم افتح التطبيق من أيقونته."];
 return["افتح قائمة المتصفح «⋮».","اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","افتح التطبيق من أيقونته."]}
 function face(){var m=!IP;$("it").textContent=m?"أضف التطبيق إلى شاشتك في ثلاث خطوات:":"ثبّت التطبيق على جهازك بضغطة واحدة، مجانًا.";$("il").hidden=!m;$("il").innerHTML=steps().map(function(x){return "<li>"+x+"</li>"}).join("");$("ib").hidden=m}
-function invite(f){if(SA||!f&&(!MOB||/[?&](c|v)=/.test(location.search)||Date.now()-(+get("adhkar-inv")||0)<864e5))return false;face();pop("iv",1);return true}
+var INAPP=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly/i.test(UA);
+function igShow(v){var g=$("ig");g.classList.toggle("on",!!v);g.setAttribute("aria-hidden",v?"false":"true")}
+var IGA=0;function igDone(){put("adhkar-inv",Date.now());igShow(0);if(IGA){IGA=0;start()}}
+$("igo").onclick=igDone;$("igx").onclick=igDone;
+function invite(f){if(SA||!f&&(!MOB||/[?&](c|v)=/.test(location.search)||Date.now()-(+get("adhkar-inv")||0)<864e5))return false;if(IOS&&!INAPP&&!IP){IGA=!f;igShow(1);return true}face();pop("iv",1);return true}
 $("ib").onclick=function(){if(!IP)return;IP.prompt();IP.userChoice.then(function(){IP=null;face()})};
 $("ic").onclick=function(){put("adhkar-inv",Date.now());pop("iv",0);start()};
 $("ins").hidden=SA;$("ins").onclick=function(){pop("ms2",0);invite(1)};
@@ -98,4 +104,4 @@ $("ax").onclick=function(){pop("aq",0)};put("adhkar-asked","1");pop("aq",1)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(ask,1500)});
 // رسالة الصدقة الجارية: أول مرة يُفتح فيها التطبيق
 function start(){if(get("adhkar-welcome2"))showUp();else{$("wm").textContent=WEL;pop("wl",1);$("wo").onclick=function(){put("adhkar-welcome2","1");pop("wl",0);showUp()}}}
-setTimeout(function(){if(!invite())start()},900);
+setTimeout(function(){if(/[#?&]ig\b|#install/.test(location.href)&&!SA){IGA=1;igShow(1);return}if(!invite())start()},900);
