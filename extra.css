@@ -52,3 +52,4 @@ body[data-v="adhkar"] #mic,body[data-v="beads"] #mic{display:flex;align-items:ce
 #vhe{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
 #vbar button{flex:none;height:36px;min-width:36px;padding:0 12px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;cursor:pointer}
 #vbar #vst{background:#ffd88a;color:#14202a;font-weight:600}
+#tx .vw{transition:color .6s ease,text-shadow .6s ease}#tx .vw.vr{color:#ffd88a;text-shadow:0 0 14px rgba(255,216,138,.35)}
