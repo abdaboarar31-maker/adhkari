@@ -71,6 +71,9 @@ $("bt").onclick=function(){if(TS.g&&TS.n>=TS.g){TS.n=0;TS.p=(TS.p+1)%3}else TS.n
 $("ph").onclick=function(e){if(e.target.dataset.p!=null){TS.p=+e.target.dataset.p;TS.n=0;sv()}};
 $("gl").onclick=function(e){if(e.target.dataset.g!=null){TS.g=+e.target.dataset.g;TS.n=0;sv()}};
 $("rz").onclick=function(){TS.n=0;sv()};
+window.bKey=function(){return TX[TS.g&&TS.n>=TS.g?(TS.p+1)%3:TS.p]};
+window.bHit=function(){if(TS.g&&TS.n>=TS.g){TS.n=0;TS.p=(TS.p+1)%3}TS.n++;var d=TS.g&&TS.n==TS.g;hap(d);if(d)st("اكتمل العدد، انتقل إلى الذكر التالي بصوتك.");sv()};
+window.bUndo=function(){if(TS.n>0){TS.n--;sv()}};
 addEventListener("resize",fit);document.addEventListener("visibilitychange",function(){if(!document.hidden)paint()});
 setInterval(paint.bind(null,null),15000);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);

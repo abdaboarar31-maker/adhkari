@@ -41,3 +41,14 @@
 @media (prefers-reduced-motion: reduce){.ig-sA,.ig-sB,.ig-sC,.ig-sD,.ig-sE,.ig-tap,.ig-pop,.ig-d1,.ig-d2,.ig-d3,.ig-d4,.ig-d5{animation:none}}
 #ig{position:fixed;inset:0;z-index:40;display:none;font-family:"Readex Pro",-apple-system,Tahoma,sans-serif;color:#fff;background:#141325;overflow:hidden}
 #ig.on{display:block}
+
+#mic{display:none}
+body[data-v="adhkar"] #mic,body[data-v="beads"] #mic{display:flex;align-items:center;justify-content:center}
+#mic.on{background:#ffd88a;color:#14202a;box-shadow:0 0 0 4px rgba(255,216,138,.35)}
+#vbar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(14,18,28,.92);color:#fff;font:500 15px "Readex Pro",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#vbar[hidden]{display:none}
+#vbar .vdot{width:10px;height:10px;border-radius:50%;background:#ff5a5a;flex:none;animation:vp 1.2s ease-in-out infinite}
+@keyframes vp{50%{opacity:.35;transform:scale(.8)}}
+#vhe{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+#vbar button{flex:none;height:36px;min-width:36px;padding:0 12px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;cursor:pointer}
+#vbar #vst{background:#ffd88a;color:#14202a;font-weight:600}
