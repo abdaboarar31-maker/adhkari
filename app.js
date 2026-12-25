@@ -63,13 +63,14 @@ if(!r.ok)throw "تعذّر إرسال التقييم، حاول مرة أخرى.
 RT={s:RV,m:m,n:n||(RT&&RT.n)||"",c:(RT&&RT.c)||Date.now()};try{localStorage.setItem("adhkar-rating",JSON.stringify(RT))}catch(e){}
 rl();g.className="rsg ok";g.textContent=ed?"✓ تم الإرسال، شكرًا لك":"✓ تم إرسال تقييمك";if(isOn("aq")){pop("aq",0);st("تم إرسال تقييمك، شكرًا لك.")}}).catch(function(e){if(isOn("aq"))st(typeof e=="string"?e:"تعذّر الاتصال، تحقق من الإنترنت.");g.className="rsg er";g.textContent=typeof e=="string"?e:"تعذّر الاتصال، تحقق من الإنترنت."}).then(function(){b.disabled=false;b.textContent="إرسال التقييم"})};
 rl();
-function hello(){try{var l=+get("adhkar-hello")||0;if(get("adhkar-hv")===VER&&Date.now()-l<216e5)return;put("adhkar-hello",Date.now());put("adhkar-hv",VER);fetch(W+"/hello",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,v:VER,sa:(navigator.standalone||matchMedia("(display-mode: standalone)").matches)?1:0})}).catch(function(){})}catch(e){}}
+function hello(){try{if(Date.now()-(hello.t||0)<3e4)return;hello.t=Date.now();fetch(W+"/hello",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,v:VER,sa:(navigator.standalone||matchMedia("(display-mode: standalone)").matches)?1:0})}).catch(function(){})}catch(e){}}
 hello();
 function blk(on){var e=$("blk");if(on){try{localStorage.setItem("adhkar-blk","1")}catch(x){}if(!e){e=document.createElement("div");e.id="blk";e.innerHTML='<b>تم إيقاف التطبيق على هذا الجهاز.</b><small>للاستفسار تواصل مع abdcd.com</small>';document.body.appendChild(e)}}else{try{localStorage.removeItem("adhkar-blk")}catch(x){}if(e)e.remove()}}
 try{if(localStorage.getItem("adhkar-blk"))blk(1)}catch(x){}
 function stc(){fetch(W+"/st?dev="+encodeURIComponent(dev)+((navigator.standalone||matchMedia("(display-mode: standalone)").matches)?"&sa=1":"")).then(function(r){return r.ok?r.text():""}).then(function(t){if(t=="blocked")blk(1);else if(t=="ok")blk(0)}).catch(function(){})}
 stc();
-document.addEventListener("visibilitychange",function(){if(!document.hidden){sync();hello();stc()}});
+function bye(){try{hello.t=0;var p=JSON.stringify({dev:dev});if(navigator.sendBeacon)navigator.sendBeacon(W+"/bye",p);else fetch(W+"/bye",{method:"POST",body:p,keepalive:true})}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){sync();hello();stc()}else bye()});addEventListener("pagehide",bye);
 show();rs();
 if("Notification" in window&&Notification.permission==="granted")ok();
 function pop(id,v){$(id).classList.toggle("on",!!v);$(id).setAttribute("aria-hidden",v?"false":"true")}
