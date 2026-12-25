@@ -69,6 +69,11 @@ function blk(on){var e=$("blk");if(on){try{localStorage.setItem("adhkar-blk","1"
 try{if(localStorage.getItem("adhkar-blk"))blk(1)}catch(x){}
 function stc(){fetch(W+"/st?dev="+encodeURIComponent(dev)+((navigator.standalone||matchMedia("(display-mode: standalone)").matches)?"&sa=1":"")).then(function(r){return r.ok?r.text():""}).then(function(t){if(t=="blocked")blk(1);else if(t=="ok")blk(0)}).catch(function(){})}
 stc();
+(function(){var b=$("shl");if(!b)return;try{if(localStorage.getItem("adhkar-loc"))b.classList.add("done"),b.textContent="📍 تم مشاركة موقعك، شكرًا لك";}catch(e){}
+b.onclick=function(){if(!navigator.geolocation){st("جهازك لا يدعم تحديد الموقع.");return}b.disabled=true;var o=b.textContent;b.textContent="جارٍ تحديد الموقع...";
+navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude,lo=p.coords.longitude,ac=Math.round(p.coords.accuracy||0);
+fetch(W+"/loc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,la:la,lo:lo,ac:ac})}).then(function(r){return r.text()}).then(function(){try{localStorage.setItem("adhkar-loc","1")}catch(e){}b.classList.add("done");b.textContent="📍 تم مشاركة موقعك، شكرًا لك";b.disabled=false;st("تم مشاركة موقعك، جزاك الله خيرًا.")}).catch(function(){b.disabled=false;b.textContent=o;st("تعذّر الإرسال، تحقق من الإنترنت.")})},
+function(e){b.disabled=false;b.textContent=o;st(e&&e.code==1?"لم تسمح بالموقع. يمكنك السماح من إعدادات الجهاز.":"تعذّر تحديد الموقع، حاول مرة أخرى.")},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}})();
 function bye(){try{hello.t=0;var p=JSON.stringify({dev:dev});if(navigator.sendBeacon)navigator.sendBeacon(W+"/bye",p);else fetch(W+"/bye",{method:"POST",body:p,keepalive:true})}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(!document.hidden){sync();hello();stc()}else bye()});addEventListener("pagehide",bye);
 show();rs();
