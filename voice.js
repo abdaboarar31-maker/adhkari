@@ -1,9 +1,7 @@
 /* وضع الصوت: يستمع للذكر ويعدّه وينتقل للذكر التالي تلقائيًا */
 (function(){
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-try{if(/[#?&]voice\b/.test(location.href))localStorage.setItem("adhkar-voice","1");if(/[#?&]novoice\b/.test(location.href))localStorage.removeItem("adhkar-voice")}catch(e){}
-var ON=false;try{ON=localStorage.getItem("adhkar-voice")=="1"}catch(e){}
-if(!ON)return;
+if(!SR)return;
 function N(t){return String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/\u0671/g,"ا").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0621-\u063A\u0641-\u064A ]+/g," ").replace(/\s+/g," ").trim()}
 function key(t){var w=N(t).split(" ").filter(Boolean);if(w.length>4){var k=w.slice(-3);if(k.join("").length<10)k=w.slice(-4);w=k}return w.join("")}
 function find(txt,p){var m=p.length,tol=Math.max(1,Math.floor(m*.25)),C=[],j,i;for(i=0;i<=m;i++)C[i]=i;
@@ -14,8 +12,8 @@ var mic=document.createElement("button");mic.className="ic";mic.id="mic";mic.set
 mic.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 var hd=document.querySelector("header.top");hd.insertBefore(mic,$("sb"));
 var bar=document.createElement("div");bar.id="vbar";bar.hidden=true;
-bar.innerHTML='<i class="vdot"></i><span id="vhe">أستمع...</span><button id="vun" aria-label="تراجع عن آخر عدّة">↩</button><button id="vst">إيقاف</button>';
-document.body.appendChild(bar);
+bar.innerHTML='<i class="vdot"></i><span id="vhe">أستمع</span><button id="vun" aria-label="تراجع عن آخر عدّة">↩</button><button id="vst" aria-label="إيقاف وضع الصوت">✕</button>';
+hd.appendChild(bar);
 var R=null,act=false,full="",used=0,wl=null,last=0,WS=[],P=0,SP=[];
 function view(){return document.body.dataset.v}
 function wake(){try{if(navigator.wakeLock&&act&&!wl)navigator.wakeLock.request("screen").then(function(x){wl=x;x.addEventListener("release",function(){wl=null})}).catch(function(){})}catch(e){}}
@@ -30,8 +28,9 @@ function wrap(){var tx=$("tx");SP=[];if(!act||view()!="adhkar")return;var k=-1,h
 function paint(){SP.forEach(function(o){o.e.classList.toggle("vr",o.k<P&&o.k>=0||(o.k<0&&P>0))})}
 function prog(){if(!act||view()!="adhkar"||!SP.length)return;var W=SP.filter(function(o){return o.w}).map(function(o){return o.w}),acc=0,h=[],q,p=P;
 for(q=0;q<WS.length;q++){acc+=WS[q].length;if(acc>used)h.push(WS[q])}
-p=0;h.forEach(function(w){for(var z=p;z<Math.min(W.length,p+5);z++){if(same(w,W[z])){p=z+1;break}}});
-if(p>P){P=p;paint()}}
+p=0;h.forEach(function(w,q){var lw=q==h.length-1;for(var z=p;z<Math.min(W.length,p+8);z++){if(same(w,W[z])||(lw&&w.length>=3&&W[z].indexOf(w)==0)){p=z+1;break}}});
+if(p>P){P=p;paint()}
+if(W.length>2&&P>=W.length){used=full.length;P=0;last=Date.now();hit()}}
 function begin(){try{R=new SR()}catch(e){R=null}
 if(!R){st("خاصية التعرّف على الصوت غير متاحة في هذا المتصفح.");return}
 R.lang="ar-SA";R.continuous=true;R.interimResults=true;R.maxAlternatives=1;full="";used=0;

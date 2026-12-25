@@ -44,12 +44,13 @@
 
 #mic{display:none}
 body[data-v="adhkar"] #mic,body[data-v="beads"] #mic{display:flex;align-items:center;justify-content:center}
-#mic.on{background:#ffd88a;color:#14202a;box-shadow:0 0 0 4px rgba(255,216,138,.35)}
-#vbar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(14,18,28,.92);color:#fff;font:500 15px "Readex Pro",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#mic.on{background:#ff6b6b;color:#fff;box-shadow:0 0 0 4px rgba(255,107,107,.28)}
+#vbar{position:absolute;top:calc(100% + 24px);left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 10px;border-radius:15px;background:rgba(10,14,22,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 12.5px "Readex Pro",system-ui,sans-serif;white-space:nowrap}
 #vbar[hidden]{display:none}
-#vbar .vdot{width:10px;height:10px;border-radius:50%;background:#ff5a5a;flex:none;animation:vp 1.2s ease-in-out infinite}
-@keyframes vp{50%{opacity:.35;transform:scale(.8)}}
-#vhe{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
-#vbar button{flex:none;height:36px;min-width:36px;padding:0 12px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;cursor:pointer}
-#vbar #vst{background:#ffd88a;color:#14202a;font-weight:600}
-#tx .vw{transition:color .6s ease,text-shadow .6s ease}#tx .vw.vr{color:#ffd88a;text-shadow:0 0 14px rgba(255,216,138,.35)}
+#vbar .vdot{width:7px;height:7px;border-radius:50%;background:#ff6b6b;flex:none;animation:vp 1.2s ease-in-out infinite}
+@keyframes vp{50%{opacity:.35;transform:scale(.75)}}
+#vbar button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:600 13px system-ui,sans-serif;line-height:24px;cursor:pointer}
+#tx .vw{transition:color .3s ease,text-shadow .3s ease}#tx .vw.vr{color:#ffd88a;text-shadow:0 0 14px rgba(255,216,138,.35)}
+#blk{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;background:#0c0b12;color:#f4f2fa;font:500 17px "Readex Pro",system-ui,sans-serif}
+#blk small{color:#a39ec2;font-size:13px}
+body[data-v="beads"] #vbar{position:fixed;top:auto;bottom:calc(136px + env(safe-area-inset-bottom))}

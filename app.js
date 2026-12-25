@@ -1,5 +1,5 @@
 var W="https://adhkar-push.abdcode.workers.dev",V="BAOAcp9wpG9eMNft_BFzXL3rvb6jD0ZoaPYYfLbHMjOzjmecMUrQnOGlnBRGlxs5JY0cOvBVhUsl7PuEFkr_fsk";
-var VER="2.1",NOTE=["<b>مشاركة الذكر صورة</b>افتح أي ذكر، واضغط زر المشاركة الأصفر في أعلى الشاشة.","<b>دعاء باسم شخص</b>اضغط «دعاء باسم شخص» في الصفحة الرئيسية، واختر لمن الدعاء، واكتب الاسم، ثم شارك الصورة.","<b>تذكير بالدعاء</b>اختر «كل يوم» أو «كل جمعة»، وفعّل الإشعارات من زر الجرس."];
+var VER="2.2",NOTE=["<b>وضع الصوت</b>افتح أي ذكر أو المسبحة، واضغط زر الميكروفون في الأعلى، ثم اقرأ بصوتك؛ فيعدّ التطبيق وينتقل إلى الذكر التالي تلقائيًا.","<b>مشاركة الذكر صورة</b>افتح أي ذكر، واضغط زر المشاركة الأصفر في أعلى الشاشة.","<b>دعاء باسم شخص</b>اضغط «دعاء باسم شخص» في الصفحة الرئيسية، واختر لمن الدعاء، واكتب الاسم، ثم شارك الصورة.","<b>تذكير بالدعاء</b>اختر «كل يوم» أو «كل جمعة»، وفعّل الإشعارات من زر الجرس."];
 var WEL="اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وأجره عنّي وعن جميع أموات المسلمين.\nنسأل الله أن ينفع به، ولا تنسونا من صالح دعائكم.";
 var HAD=false,K=["morning","evening","sleep"],c="morning",i=0,n=0,S={},dev="x";
 function $(x){return document.getElementById(x)}
@@ -65,7 +65,11 @@ rl();g.className="rsg ok";g.textContent=ed?"✓ تم الإرسال، شكرًا
 rl();
 function hello(){try{var l=+get("adhkar-hello")||0;if(Date.now()-l<216e5)return;put("adhkar-hello",Date.now());fetch(W+"/hello",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,v:VER,sa:(navigator.standalone||matchMedia("(display-mode: standalone)").matches)?1:0})}).catch(function(){})}catch(e){}}
 hello();
-document.addEventListener("visibilitychange",function(){if(!document.hidden){sync();hello()}});
+function blk(on){var e=$("blk");if(on){try{localStorage.setItem("adhkar-blk","1")}catch(x){}if(!e){e=document.createElement("div");e.id="blk";e.innerHTML='<b>تم إيقاف التطبيق على هذا الجهاز.</b><small>للاستفسار تواصل مع abdcd.com</small>';document.body.appendChild(e)}}else{try{localStorage.removeItem("adhkar-blk")}catch(x){}if(e)e.remove()}}
+try{if(localStorage.getItem("adhkar-blk"))blk(1)}catch(x){}
+function stc(){fetch(W+"/st?dev="+encodeURIComponent(dev)).then(function(r){return r.ok?r.text():""}).then(function(t){if(t=="blocked")blk(1);else if(t=="ok")blk(0)}).catch(function(){})}
+stc();
+document.addEventListener("visibilitychange",function(){if(!document.hidden){sync();hello();stc()}});
 show();rs();
 if("Notification" in window&&Notification.permission==="granted")ok();
 function pop(id,v){$(id).classList.toggle("on",!!v);$(id).setAttribute("aria-hidden",v?"false":"true")}
