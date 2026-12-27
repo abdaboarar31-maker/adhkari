@@ -14,7 +14,7 @@ mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round
 return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
 age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
-function boot(){if(ON)return;ON=true;split();sheets();
+function boot(){if(ON)return;ON=true;split();sheets();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
@@ -60,8 +60,10 @@ var old=window.go;window.go=function(x){old(x);var on=x=="reflect";v.classList.t
 // النوافذ بطاقات عائمة: لا فراغ أسفلها أيًّا كان ارتفاع الشاشة
 function sheets(){
 var s=document.createElement("style");s.textContent='.sheet{padding:0 10px var(--sb,10px)}.sheet .box{border-radius:28px;padding:18px 18px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}.sheet .box .lt{margin-bottom:-8px}';document.head.appendChild(s);
+// أسفل الشاشة: مسافة الأمان كانت تُحسب مرتين فيبقى فراغ تحت آخر الأزرار
+s.textContent+=':root{padding-bottom:0}.app{padding-bottom:var(--pb,10px)}.view{padding-bottom:0}.hm{padding-bottom:0}body[data-v="beads"] #vbar{bottom:calc(var(--pb,10px) + 116px)}';
 // حين تنتهي الصفحة قبل حافة الشاشة لا حاجة إلى مسافة الأمان السفلية
-function gap(){var g=SA&&IOS&&innerHeight>innerWidth?screen.height-innerHeight:0;document.documentElement.style.setProperty("--sb",g>=20?"6px":"max(10px,calc(env(safe-area-inset-bottom,0px) - 8px))")}
+function gap(){var g=SA&&IOS&&innerHeight>innerWidth?screen.height-innerHeight:0;document.documentElement.style.setProperty("--sb",g>=20?"6px":"max(10px,calc(env(safe-area-inset-bottom,0px) - 8px))");document.documentElement.style.setProperty("--pb",g>=20?"2px":"max(12px,calc(env(safe-area-inset-bottom,0px) - 12px))");if(window.fit)fit()}
 gap();addEventListener("resize",gap);
 // تعتيم لون ما تحت الصفحة مع النافذة
 var sv=null,dk="",B=document.body.style,H=document.documentElement.style;
