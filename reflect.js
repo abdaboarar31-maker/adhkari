@@ -18,6 +18,7 @@ function boot(){if(ON)return;ON=true;
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
+'.hm [data-v="track"]{background:#bfe8c8;color:#173530;border-color:transparent}.hm [data-v="track"] small{color:#2f5547}'+
 '.hm #rfb{grid-column:1/-1;height:min(54px,6.6dvh);justify-content:center;font-size:15px;font-weight:500}'+
 '#v-reflect{align-items:center;gap:0;text-align:center;color:#fff;scrollbar-width:none;line-height:1.5}'+
 '#v-reflect .ay{font:700 clamp(21px,3dvh,26px)/1.75 Amiri,serif;color:#ffe08f;text-wrap:balance;margin:0}'+
