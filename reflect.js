@@ -75,9 +75,9 @@ var mo=new MutationObserver(sync);mo.observe(document.body,{attributes:true,attr
 Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
 var pv=document.querySelector("#sh .pv");if(pv)pv.remove()}
 var RC="rgb(27, 18, 28)";
-// صفحة الإضافة إلى الشاشة على الآيفون. لا يسمح النظام للموقع بفتح قائمة الإضافة، فالخطوات بصورها وبلغة الهاتف
+// صفحة الإضافة إلى الشاشة على الآيفون. لا يسمح النظام للموقع بفتح قائمة الإضافة، فالخطوات بصور الأزرار
 function install(){
-var LG={he:["הוסף למסך הבית","שתף"],en:["Add to Home Screen","Share"],ar:["إضافة إلى الشاشة الرئيسية","مشاركة"]},lg=(navigator.language||"ar").slice(0,2),T=LG[lg]||LG.en,LD=lg=="ar"||lg=="he"?"rtl":"ltr",
+var T=["إضافة إلى الشاشة الرئيسية","مشاركة"],LD="rtl",
 SF=/Version\/(\d+)/.test(UA)&&!/CriOS|FxiOS|EdgiOS|GSA/.test(UA)&&/iPhone/.test(UA),N26=SF&&+UA.match(/Version\/(\d+)/)[1]>=26;
 var s=document.createElement("style");s.textContent='#ad{position:fixed;inset:0;z-index:40;display:none;color:#fff;text-align:center;background:linear-gradient(rgba(14,12,34,.66),rgba(14,12,34,.56) 45%,rgba(14,12,34,.92)),url(card-set.jpg) 92% 50%/cover #1b1424}#ad.on{display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px calc(env(safe-area-inset-bottom,0px) + 10px);overflow-y:auto}'+
 '#ad .ico{width:84px;height:84px;border-radius:20px;box-shadow:0 12px 34px rgba(0,0,0,.45);margin-top:min(3dvh,24px);animation:adi 6s infinite}#ad h2{font:600 24px/1.5 "Readex Pro",Tahoma,sans-serif;color:#fff;margin:14px 0 2px}#ad p{font-size:15px;line-height:1.75;color:#ece6f2;max-width:330px}'+
