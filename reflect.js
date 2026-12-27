@@ -14,7 +14,7 @@ mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round
 return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
 age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
-function boot(){if(ON)return;ON=true;split();sheets();bell();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
+function boot(){if(ON)return;ON=true;split();sheets();bell();install();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0 0 90px;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
@@ -75,6 +75,41 @@ var mo=new MutationObserver(sync);mo.observe(document.body,{attributes:true,attr
 Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
 var pv=document.querySelector("#sh .pv");if(pv)pv.remove()}
 var RC="rgb(27, 18, 28)";
+// صفحة الإضافة إلى الشاشة على الآيفون: زر واحد يفتح القائمة، بدل الشرح المتحرك
+function install(){
+var LG={he:["הוסף למסך הבית","שתף"],en:["Add to Home Screen","Share"],ar:["إضافة إلى الشاشة الرئيسية","مشاركة"]},lg=(navigator.language||"ar").slice(0,2),T=LG[lg]||LG.en,LD=lg=="ar"||lg=="he"?"rtl":"ltr",
+SF=/Safari/.test(UA)&&!/CriOS|FxiOS|EdgiOS|GSA/.test(UA)&&/iPhone/.test(UA);
+var s=document.createElement("style");s.textContent='#ad{position:fixed;inset:0;z-index:40;display:none;color:#fff;text-align:center;background:linear-gradient(rgba(14,12,34,.62),rgba(14,12,34,.5) 45%,rgba(14,12,34,.9)),url(card-set.jpg) 92% 50%/cover #1b1424}#ad.on{display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto}'+
+'#ad .ico{width:96px;height:96px;border-radius:23px;box-shadow:0 12px 34px rgba(0,0,0,.45);margin-top:min(5dvh,40px)}#ad h2{font:600 25px/1.5 "Readex Pro",Tahoma,sans-serif;color:#fff;margin:18px 0 4px}#ad p{font-size:15.5px;line-height:1.8;color:#ece6f2;max-width:330px}'+
+'#ad .row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:340px;background:#fff;color:#111;border-radius:14px;padding:13px 16px;font:500 16.5px -apple-system,system-ui,"Readex Pro",sans-serif;margin-top:12px}#ad .st{width:100%;margin-top:auto;padding-top:20px}#ad .big{max-width:380px;margin:0 auto}'+
+'#ad .main{background:#ffd88a;color:#14202a;height:62px;border-radius:31px;font-size:19px}#ad ol{list-style:none;padding:0;margin:14px 0 0;width:100%;max-width:340px;display:grid;gap:9px;text-align:right}#ad li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.13);border-radius:16px;padding:11px 14px;font-size:15px;line-height:1.7}#ad li b{flex:none;width:28px;height:28px;border-radius:50%;background:#ffd88a;color:#14202a;display:grid;place-items:center;font-weight:600}#ad li span span{unicode-bidi:isolate;font-weight:600}'+
+'#ad .dm{position:relative;width:100%;max-width:340px;height:142px;margin-top:12px;border-radius:20px;overflow:hidden;background:#eeedf3}#ad .dm>div{position:absolute;inset:0}#ad .ds{padding:10px;display:grid;gap:8px;animation:ads 7s ease-in-out infinite}#ad .dm .row,#ad .dl{height:46px;margin:0;max-width:none;box-sizing:border-box;border-radius:12px;background:#fff}#ad .dl{display:flex;align-items:center;justify-content:space-between;padding:0 16px}#ad .dl i{width:42%;height:9px;border-radius:5px;background:#d9d7e2}#ad .dl u{width:20px;height:20px;border-radius:6px;background:#e4e2ec}#ad .ds .row{animation:adh 7s infinite}'+
+'#ad .d1 em{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(20,32,42,.28);opacity:0;animation:adt 7s infinite}#ad .d2{display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(140deg,#5d6bb4,#2c2f5a);opacity:0;animation:ad2 7s infinite}#ad .d2 b,#ad .d2 img{width:56px;height:56px;border-radius:14px}#ad .d2 b{background:rgba(255,255,255,.28)}#ad .d2 img{animation:adp 7s infinite}'+
+'@keyframes ads{0%,12%{transform:none}34%,100%{transform:translateY(-124px)}}@keyframes adh{0%,38%{background:#fff}43%,100%{background:#ffe7b3}}@keyframes adt{0%,40%{opacity:0;transform:scale(1.7)}46%,50%{opacity:1;transform:scale(1)}56%,100%{opacity:0;transform:scale(1.5)}}@keyframes ad2{0%,57%{opacity:0}62%,96%{opacity:1}100%{opacity:0}}@keyframes adp{0%,64%{transform:scale(0)}70%{transform:scale(1.18)}74%,100%{transform:scale(1)}}'+
+'@media (prefers-reduced-motion:reduce){#ad .ds{transform:translateY(-124px)}#ad .ds .row{background:#ffe7b3}}@media (max-height:620px){#ad .ico{width:64px;height:64px;border-radius:16px;margin-top:0}#ad h2{margin-top:10px;font-size:22px}#ad.on{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}#ad .st{padding-top:12px}#ad li{padding:7px 12px}}'+
+'#ad .ar{display:block;margin:10px auto 0;animation:adb 1.1s ease-in-out infinite}@keyframes adb{50%{transform:translateY(9px)}}#ad [hidden]{display:none!important}#ad .lt{color:#e4dcec;margin-top:4px}';
+document.head.appendChild(s);
+var plus='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><path d="M12 8v8M8 12h8"/></svg>',
+shr='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>',
+row='<div class="row" dir="'+LD+'"><span>'+T[0]+'</span>'+plus+'</div>',
+ln='<div class="dl" dir="'+LD+'"><i></i><u></u></div>',
+demo='<div class="dm" aria-label="'+T[0]+'" role="img"><div class="d1"><div class="ds">'+ln+ln+ln+'<div class="row" dir="'+LD+'"><span>'+T[0]+'</span>'+plus+'</div>'+ln+'</div><em></em></div><div class="d2"><b></b><b></b><b></b><img src="icon-192.png" alt=""></div></div>',
+a=document.createElement("div");a.id="ad";a.setAttribute("role","dialog");a.setAttribute("aria-label","إضافة التطبيق إلى الشاشة");a.setAttribute("aria-hidden","true");
+a.innerHTML='<img class="ico" src="icon-192.png" alt="شعار أذكاري"><h2 id="adh"></h2>'+
+'<div id="ad1"><p>ليصلك التذكير بأذكارك، ويُفتح التطبيق بضغطة من شاشتك.</p><p style="margin-top:20px">اضغط الزر، ثم انزل في القائمة واختر:</p></div>'+
+'<div id="ad2" hidden><p>إن أضفته فافتحه من أيقونته على شاشتك.</p></div>'+
+'<ol id="ad3" hidden><li><b>1</b><span>اضغط زر المشاركة '+shr+' في المتصفح، وقد تجده داخل «···» باسم «<span>'+T[1]+'</span>».</span></li><li><b>2</b><span>انزل في القائمة واختر السطر الظاهر أسفل هذه الخطوات.</span></li><li><b>3</b><span>اضغط «إضافة»، ثم افتح التطبيق من أيقونته.</span></li></ol>'+
+'<div id="adr" style="width:100%;display:grid;place-items:center">'+row+'</div>'+
+'<div class="st"><button type="button" class="big main" id="adg">أضف التطبيق إلى شاشتك</button><button type="button" class="big" id="ady" hidden>نعم، أضفته</button><button type="button" class="sec" id="adn" style="max-width:380px;margin:10px auto 0" hidden>لم أجد الخيار</button><button type="button" class="lt" id="adc">المتابعة في المتصفح</button>'+
+'<svg class="ar" id="ada" hidden aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffd88a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>';
+document.body.insertBefore(a,$("st"));
+function face(k){$("adh").textContent=k==1?"أضف «أذكاري» إلى شاشتك":k==2?"هل أضفت التطبيق؟":"ثلاث خطوات فقط";
+$("ad1").hidden=$("adg").hidden=k!=1;$("ad2").hidden=$("ady").hidden=$("adn").hidden=k!=2;$("ad3").hidden=k!=3;$("adr").hidden=k==2;$("ada").toggleAttribute("hidden",!(k==3&&SF));$("adr").innerHTML=k==1?demo:row;$("adc").hidden=k==2}
+window.igShow=function(v){a.classList.toggle("on",!!v);a.setAttribute("aria-hidden",v?"false":"true");if(v)face(1)};
+$("adg").onclick=function(){if(!navigator.share){face(3);return}navigator.share({title:"أذكاري",url:location.origin+"/"}).then(function(){face(2)},function(e){face(e&&e.name=="AbortError"?2:3)})};
+$("ady").onclick=function(){put("adhkar-added","1");igDone();st("افتح «أذكاري» من أيقونته على شاشتك.")};$("adn").onclick=function(){face(3)};$("adc").onclick=function(){igDone()};
+// من أكّد الإضافة لا تظهر له الصفحة مرة أخرى
+var oi=window.invite;window.invite=function(f){return !f&&rd("adhkar-added")?false:oi(f)}}
 // تنبيه إلى زر الإشعارات: يتحرك الجرس ومعه كلمة صغيرة حتى تُفعّل الإشعارات
 function bell(){
 if(!("Notification" in window)||!("PushManager" in window)||Notification.permission!="default")return;
@@ -105,5 +140,6 @@ var f=last()&&n>=D[c].l[i][1];if(!f){seen=false;return}if(seen)return;seen=true;
 if(ESS[c])setTimeout(function(){if(seen&&document.body.dataset.v=="adhkar")end(true)},600);else if(/2$/.test(c))st("أتممت "+D[c].n+"، تقبّل الله منك.")};
 var nx=$("nx").onclick;$("nx").onclick=function(){if(last()&&ESS[c])end(n>=D[c].l[i][1]);else nx.apply(this,arguments)};
 i=0;n=0;show()}
+if(/#try\b/.test(location.href)){wr(KEY,"1");wr("adhkar-inv",null);wr("adhkar-added",null)}
 if(rd(KEY)){boot();if(document.body.dataset.v=="home")fit()}
 })();
