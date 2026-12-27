@@ -78,7 +78,7 @@ var RC="rgb(27, 18, 28)";
 // صفحة الإضافة إلى الشاشة على الآيفون. لا يسمح النظام للموقع بفتح قائمة الإضافة، فالخطوات بصور الأزرار
 function install(){
 // العربية دائمًا، وتحتها لغة الهاتف كما تظهر في قائمته
-var T=["إضافة إلى الشاشة الرئيسية","مشاركة"],T2={he:["הוסף למסך הבית","שתף","הוסף"],ar:["","",""]}[(navigator.language||"ar").slice(0,2)]||["Add to Home Screen","Share","Add"],
+var T=["إضافة إلى الشاشة الرئيسية","مشاركة"],T2={he:["הוספה למסך הבית","שיתוף","הוסף"],ar:["","",""]}[(navigator.language||"ar").slice(0,2)]||["Add to Home Screen","Share","Add"],
 SF=/Version\/(\d+)/.test(UA)&&!/CriOS|FxiOS|EdgiOS|GSA/.test(UA)&&/iPhone/.test(UA),VN=SF?+UA.match(/Version\/(\d+)/)[1]:0,RTL=/^(he|ar|fa|ur)/.test(navigator.language||"ar"),
 AX=VN>=27?(RTL?73:27):VN==26?(RTL?10:90):50;
 var s=document.createElement("style");s.textContent='#ad{position:fixed;inset:0;z-index:40;display:none;color:#fff;text-align:center;background:linear-gradient(rgba(14,12,34,.66),rgba(14,12,34,.56) 45%,rgba(14,12,34,.92)),url(card-set.jpg) 92% 50%/cover #1b1424}#ad.on{display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px calc(env(safe-area-inset-bottom,0px) + 10px);overflow-y:auto}'+
