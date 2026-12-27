@@ -16,7 +16,7 @@ age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سن
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
 function boot(){if(ON)return;ON=true;split();sheets();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
 var s=document.createElement("style");s.textContent=
-'#rbg{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
+'#rbg{position:absolute;inset:0 0 90px;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
 '.hm [data-v="track"]{background:#bfe8c8;color:#173530;border-color:transparent}.hm [data-v="track"] small{color:#2f5547}'+
 '.hm #rfb{grid-column:1/-1;height:min(54px,6.6dvh);justify-content:center;font-size:15px;font-weight:500}'+
@@ -55,22 +55,26 @@ $("rmi").onclick=add(-1);$("rpl").onclick=add(1);
 $("ryr").oninput=function(){this.value=this.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,"");draw()};
 $("ryr").onkeydown=function(e){if(e.key=="Enter")this.blur()};
 $("rgo").onclick=function(){$("nw").click()};
-var old=window.go;window.go=function(x){old(x);var on=x=="reflect";v.classList.toggle("on",on);if(on){$("ttl").textContent="تأمّل";document.body.style.backgroundColor=document.documentElement.style.backgroundColor="rgb(27,18,28)";draw()}};
+var old=window.go;window.go=function(x){old(x);var on=x=="reflect";v.classList.toggle("on",on);if(on){$("ttl").textContent="تأمّل";draw()}};
 }
 // النوافذ بطاقات عائمة: لا فراغ أسفلها أيًّا كان ارتفاع الشاشة
 function sheets(){
-var s=document.createElement("style");s.textContent='.sheet{padding:0 10px var(--sb,10px)}.sheet .box{border-radius:28px;padding:18px 18px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}.sheet .box .lt{margin-bottom:-8px}';document.head.appendChild(s);
+var s=document.createElement("style");s.textContent='.sheet{padding:0 10px var(--sb,10px)}.sheet .box{border-radius:28px;padding:18px 18px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}.sheet .box .lt{margin-bottom:-8px}html,body{transition:background-color .25s}.hm{transition:opacity .25s}.so .hm{opacity:0}';document.head.appendChild(s);
 // أسفل الشاشة: مسافة الأمان كانت تُحسب مرتين فيبقى فراغ تحت آخر الأزرار
 s.textContent+=':root{padding-bottom:0}.app{padding-bottom:var(--pb,10px)}.view{padding-bottom:0}.hm{padding-bottom:0}body[data-v="beads"] #vbar{bottom:calc(var(--pb,10px) + 116px)}';
 // حين تنتهي الصفحة قبل حافة الشاشة لا حاجة إلى مسافة الأمان السفلية
 function gap(){var g=SA&&IOS&&innerHeight>innerWidth?screen.height-innerHeight:0;document.documentElement.style.setProperty("--sb",g>=20?"6px":"max(10px,calc(env(safe-area-inset-bottom,0px) - 8px))");document.documentElement.style.setProperty("--pb",g>=20?"2px":"max(12px,calc(env(safe-area-inset-bottom,0px) - 12px))");if(window.fit)fit()}
 gap();addEventListener("resize",gap);
-// تعتيم لون ما تحت الصفحة مع النافذة
-var sv=null,dk="",B=document.body.style,H=document.documentElement.style;
-function sync(){var o=!!document.querySelector(".sheet.on");
-if(o&&sv==null){sv=B.backgroundColor;var m=(getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[0,0,0]).slice(0,3);B.backgroundColor="rgb("+m.map(function(x){return Math.round(x*.55)}).join(",")+")";H.backgroundColor=B.backgroundColor;dk=B.backgroundColor}
-else if(!o&&sv!=null){if(B.backgroundColor==dk)B.backgroundColor=H.backgroundColor=sv;sv=null}}
-var mo=new MutationObserver(sync);Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})})}
+// لون الشريط أسفل الشاشة: يطابق الصفحة دائمًا، ويعتم مع النافذة ولا يتغير ما دامت مفتوحة
+var B=document.body.style,H=document.documentElement.style,base=B.backgroundColor,mine=null;
+function dimc(x){return "rgb("+(x.match(/\d+/g)||[0,0,0]).slice(0,3).map(function(v){return Math.round(v*.55)}).join(", ")+")"}
+function sync(){var o=!!document.querySelector(".sheet.on"),cur=B.backgroundColor;if(cur!=mine)base=cur;
+var w=document.body.dataset.v=="reflect"?RC:base;if(o)w=dimc(w);mine=w;
+if(cur!=w)B.backgroundColor=w;if(H.backgroundColor!=w)H.backgroundColor=w;if(document.body.classList.contains("so")!=o)document.body.classList.toggle("so",o)}
+var mo=new MutationObserver(sync);mo.observe(document.body,{attributes:true,attributeFilter:["style","data-v"]});
+Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
+var pv=document.querySelector("#sh .pv");if(pv)pv.remove()}
+var RC="rgb(27, 18, 28)";
 // الأذكار الأساسية أولًا، وبقية الأذكار في جزء مستقل لمن أراد الزيادة
 var ESS={morning:[0,1,2,3,6,14],evening:[0,1,2,3,6,14,19],sleep:[0,1,2,3,9,10,11,14]},RN={morning:"الصباح",evening:"المساء",sleep:"النوم"};
 function num(n){return unit(n,"ذكر واحد","ذكران","أذكار","ذكرًا")}
