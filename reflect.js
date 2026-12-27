@@ -14,7 +14,7 @@ mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round
 return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
 age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
-function boot(){if(ON)return;ON=true;
+function boot(){if(ON)return;ON=true;split();
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
@@ -57,5 +57,26 @@ $("ryr").onkeydown=function(e){if(e.key=="Enter")this.blur()};
 $("rgo").onclick=function(){$("nw").click()};
 var old=window.go;window.go=function(x){old(x);var on=x=="reflect";v.classList.toggle("on",on);if(on){$("ttl").textContent="تأمّل";document.body.style.backgroundColor=document.documentElement.style.backgroundColor="rgb(27,18,28)";draw()}};
 }
+// الأذكار الأساسية أولًا، وبقية الأذكار في جزء مستقل لمن أراد الزيادة
+var ESS={morning:[0,1,2,3,6,14],evening:[0,1,2,3,6,14,19],sleep:[0,1,2,3,9,10,11,14]},RN={morning:"الصباح",evening:"المساء",sleep:"النوم"};
+function num(n){return unit(n,"ذكر واحد","ذكران","أذكار","ذكرًا")}
+function split(){
+Object.keys(ESS).forEach(function(k){var L=D[k].l;D[k+"2"]={n:"بقية أذكار "+RN[k],l:L.filter(function(x,q){return ESS[k].indexOf(q)<0})};D[k].l=ESS[k].map(function(q){return L[q]})});
+var e=document.createElement("div");e.className="sheet";e.id="es";e.setAttribute("aria-hidden","true");
+e.innerHTML='<div class="box" role="dialog" aria-label="أتممت الأذكار الأساسية"><h3 id="eh"></h3><p id="ep"></p><button type="button" class="big" id="em" style="margin-top:14px"></button><button type="button" class="lt" id="eo">العودة إلى الرئيسية</button></div>';
+document.body.insertBefore(e,$("st"));
+var m=document.createElement("div");m.innerHTML='<div class="lb">بقية الأذكار</div><div class="cps">'+Object.keys(RN).map(function(k){return '<button type="button" data-r="'+k+'">'+RN[k]+'</button>'}).join("")+'</div>';
+document.querySelector("#ms2 .box").appendChild(m);
+m.onclick=function(x){var k=x.target.dataset.r;if(k){pop("ms2",0);openSet(k+"2")}};
+var seen=false,ds=window.show;
+function end(done){var k=c,q=D[k+"2"].l.length;$("eh").textContent=done?"أتممت الأذكار الأساسية":"نهاية الأذكار الأساسية";$("ep").textContent=(done?"تقبّل الله منك. ":"")+"بقي "+num(q)+" من "+D[k].n+" لمن أراد الزيادة.";$("em").textContent="متابعة بقية الأذكار";
+$("em").onclick=function(){pop("es",0);openSet(k+"2")};pop("es",1)}
+$("eo").onclick=function(){pop("es",0);go("home")};e.onclick=function(x){if(x.target===e)pop("es",0)};
+function last(){return i==D[c].l.length-1}
+window.show=function(){ds.apply(this,arguments);document.body.dataset.c=c.replace("2","");
+var f=last()&&n>=D[c].l[i][1];if(!f){seen=false;return}if(seen)return;seen=true;
+if(ESS[c])setTimeout(function(){if(seen&&document.body.dataset.v=="adhkar")end(true)},600);else if(/2$/.test(c))st("أتممت "+D[c].n+"، تقبّل الله منك.")};
+var nx=$("nx").onclick;$("nx").onclick=function(){if(last()&&ESS[c])end(n>=D[c].l[i][1]);else nx.apply(this,arguments)};
+i=0;n=0;show()}
 if(rd(KEY)){boot();if(document.body.dataset.v=="home")fit()}
 })();
