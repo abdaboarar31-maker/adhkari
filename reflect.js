@@ -1,12 +1,8 @@
-/* تأمّل: قِصَر العمر. نسخة تجربة مخفية: تظهر فقط بعد الضغط خمس مرات على رقم الإصدار في نافذة التفاصيل */
+/* الإصدار 2.3: تأمّل، والأذكار الأساسية وبقيتها، والنوافذ العائمة، وتنبيه الجرس، وصفحة الإضافة إلى الشاشة */
 (function(){
-var $=function(x){return document.getElementById(x)},ON=false,KEY="adhkar-reflect";
+var $=function(x){return document.getElementById(x)},ON=false;
 function rd(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function wr(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
-var taps=0,tm;
-$("vr").addEventListener("click",function(){clearTimeout(tm);tm=setTimeout(function(){taps=0},2500);if(++taps<5)return;taps=0;
-if(rd(KEY)){wr(KEY,null);st("أُخفي قسم «تأمّل».");setTimeout(function(){location.reload()},900);return}
-wr(KEY,"1");boot();$("sx").onclick();go("home");st("ظهر قسم «تأمّل» في الصفحة الرئيسية.")});
 function unit(n,a,b,c,d){return n==1?a:n==2?b:n%100>=3&&n%100<=10?n+" "+c:n+" "+d}
 // اليوم كألف سنة: كل سنة 1.44 دقيقة
 window.reflectCalc=function(y,now){var ok=y>=now-120&&y<=now,a=ok?now-y:0,min=Math.round(a*1.44),h=Math.floor(min/60),m=min%60,
@@ -14,7 +10,7 @@ mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round
 return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
 age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
-function boot(){if(ON)return;ON=true;split();sheets();bell();install();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
+function boot(){if(ON)return;ON=true;split();sheets();bell();install();
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0 0 90px;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
@@ -72,8 +68,8 @@ function sync(){var o=!!document.querySelector(".sheet.on"),cur=B.backgroundColo
 var w=document.body.dataset.v=="reflect"?RC:base;if(o)w=dimc(w);mine=w;
 if(cur!=w)B.backgroundColor=w;if(H.backgroundColor!=w)H.backgroundColor=w;if(document.body.classList.contains("so")!=o)document.body.classList.toggle("so",o)}
 var mo=new MutationObserver(sync);mo.observe(document.body,{attributes:true,attributeFilter:["style","data-v"]});
-Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
-var pv=document.querySelector("#sh .pv");if(pv)pv.remove()}
+window.watchSheet=function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})};
+Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){window.watchSheet(x)})}
 var RC="rgb(27, 18, 28)";
 // صفحة الإضافة إلى الشاشة على الآيفون. لا يسمح النظام للموقع بفتح قائمة الإضافة، فالخطوات بصور الأزرار
 function install(){
@@ -144,7 +140,5 @@ var f=last()&&n>=D[c].l[i][1];if(!f){seen=false;return}if(seen)return;seen=true;
 if(ESS[c])setTimeout(function(){if(seen&&document.body.dataset.v=="adhkar")end(true)},600);else if(/2$/.test(c))st("أتممت "+D[c].n+"، تقبّل الله منك.")};
 var nx=$("nx").onclick;$("nx").onclick=function(){if(last()&&ESS[c])end(n>=D[c].l[i][1]);else nx.apply(this,arguments)};
 i=0;n=0;show()}
-// رابط التجربة أُلغي: في المتصفح يعود التطبيق إلى النسخة العامة
-if(!SA&&rd(KEY))wr(KEY,null);
-if(rd(KEY)){boot();if(document.body.dataset.v=="home")fit()}
+boot();if(document.body.dataset.v=="home")fit();
 })();

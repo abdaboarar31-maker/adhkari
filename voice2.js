@@ -1,4 +1,4 @@
-/* وضع الصوت، النسخة الثانية (تجربة): عدّ بالكلمات من النص المسموع كله، مع تدريب على نطق المستخدم */
+/* وضع الصوت، عدّ بالكلمات من النص المسموع كله، مع تدريب على نطق المستخدم */
 (function(){
 var SR=typeof window=="undefined"?null:window.SpeechRecognition||window.webkitSpeechRecognition;
 function N(t){return String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/\u0671/g,"ا").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0621-\u063A\u0641-\u064A ]+/g," ").replace(/\s+/g," ").trim()}
@@ -83,7 +83,7 @@ $("vun").onclick=function(){if(view()=="beads"){bUndo();return}if(n>0){n--;lock=
 // التدريب على نطق المستخدم
 var TN=5,sh=document.createElement("div");sh.className="sheet";sh.id="trs";sh.setAttribute("aria-hidden","true");
 sh.innerHTML='<div class="box" role="dialog" aria-label="تدريب الصوت"><h3>تدريب الصوت</h3><p id="trt"></p><b id="trn" style="display:block;font-size:46px;font-weight:600;color:#ffd88a;line-height:1.4">0</b><button type="button" class="big" id="trd">انتهيت</button><button type="button" class="lt" id="trx">إلغاء</button></div>';
-document.body.insertBefore(sh,$("st"));
+document.body.insertBefore(sh,$("st"));if(window.watchSheet)watchSheet(sh);
 $("vtr").onclick=function(){var t=text(),kw=keyW(t);tr={kw:kw,k:kw.join(" "),ws:[],keep:[]};$("trt").textContent="قل «"+t+"» خمس مرات بنطقك المعتاد، ثم اضغط «انتهيت».";$("trn").textContent="0";pop("trs",1);restart()};
 function restart(){var r=R;R=null;try{r&&r.abort()}catch(e){}setTimeout(function(){if(act)begin()},150)}
 function endT(){tr=null;pop("trs",0);C=null;ws=[];retarget();restart()}
