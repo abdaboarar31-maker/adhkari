@@ -87,7 +87,7 @@ var s=document.createElement("style");s.textContent='#ad{position:fixed;inset:0;
 '#ad .d1 em{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(20,32,42,.28);opacity:0;animation:adt 7s infinite}#ad .d2{display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(140deg,#5d6bb4,#2c2f5a);opacity:0;animation:ad2 7s infinite}#ad .d2 b,#ad .d2 img{width:56px;height:56px;border-radius:14px}#ad .d2 b{background:rgba(255,255,255,.28)}#ad .d2 img{animation:adp 7s infinite}'+
 '@keyframes ads{0%,12%{transform:none}34%,100%{transform:translateY(-124px)}}@keyframes adh{0%,38%{background:#fff}43%,100%{background:#ffe7b3}}@keyframes adt{0%,40%{opacity:0;transform:scale(1.7)}46%,50%{opacity:1;transform:scale(1)}56%,100%{opacity:0;transform:scale(1.5)}}@keyframes ad2{0%,57%{opacity:0}62%,96%{opacity:1}100%{opacity:0}}@keyframes adp{0%,64%{transform:scale(0)}70%{transform:scale(1.18)}74%,100%{transform:scale(1)}}'+
 '@media (prefers-reduced-motion:reduce){#ad .ds{transform:translateY(-124px)}#ad .ds .row{background:#ffe7b3}}@media (max-height:620px){#ad .ico{width:64px;height:64px;border-radius:16px;margin-top:0}#ad h2{margin-top:10px;font-size:22px}#ad.on{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}#ad .st{padding-top:12px}#ad li{padding:7px 12px}}'+
-'#ad .ar{display:block;margin:10px auto 0;animation:adb 1.1s ease-in-out infinite}@keyframes adb{50%{transform:translateY(9px)}}#ad [hidden]{display:none!important}#ad .lt{color:#e4dcec;margin-top:4px}';
+'#ad .ar{display:block;margin:10px auto 0;animation:adb 1.1s ease-in-out infinite}@keyframes adb{50%{transform:translateY(9px)}}#ad [hidden]{display:none!important}#adc{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:16px;opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer}#adc.v{opacity:.6;pointer-events:auto}';
 document.head.appendChild(s);
 var plus='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><path d="M12 8v8M8 12h8"/></svg>',
 shr='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V4M8 7.500l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>',
@@ -95,17 +95,20 @@ row='<div class="row" dir="'+LD+'"><span>'+T[0]+'</span>'+plus+'</div>',
 ln='<div class="dl" dir="'+LD+'"><i></i><u></u></div>',
 demo='<div class="dm" aria-label="'+T[0]+'" role="img"><div class="d1"><div class="ds">'+ln+ln+ln+'<div class="row" dir="'+LD+'"><span>'+T[0]+'</span>'+plus+'</div>'+ln+'</div><em></em></div><div class="d2"><b></b><b></b><b></b><img src="icon-192.png" alt=""></div></div>',
 a=document.createElement("div");a.id="ad";a.setAttribute("role","dialog");a.setAttribute("aria-label","إضافة التطبيق إلى الشاشة");a.setAttribute("aria-hidden","true");
-a.innerHTML='<img class="ico" src="icon-192.png" alt="شعار أذكاري"><h2 id="adh"></h2>'+
+a.innerHTML='<button type="button" id="adc" aria-label="إغلاق">✕</button><img class="ico" src="icon-192.png" alt="شعار أذكاري"><h2 id="adh"></h2>'+
 '<div id="ad1"><p>ليصلك التذكير بأذكارك، ويُفتح التطبيق بضغطة من شاشتك.</p><p style="margin-top:20px">اضغط الزر، ثم انزل في القائمة واختر:</p></div>'+
 '<div id="ad2" hidden><p>إن أضفته فافتحه من أيقونته على شاشتك.</p></div>'+
 '<ol id="ad3" hidden><li><b>1</b><span>اضغط زر المشاركة '+shr+' في المتصفح، وقد تجده داخل «···» باسم «<span>'+T[1]+'</span>».</span></li><li><b>2</b><span>انزل في القائمة واختر السطر الظاهر أسفل هذه الخطوات.</span></li><li><b>3</b><span>اضغط «إضافة»، ثم افتح التطبيق من أيقونته.</span></li></ol>'+
 '<div id="adr" style="width:100%;display:grid;place-items:center">'+row+'</div>'+
-'<div class="st"><button type="button" class="big main" id="adg">أضف التطبيق إلى شاشتك</button><button type="button" class="big" id="ady" hidden>نعم، أضفته</button><button type="button" class="sec" id="adn" style="max-width:380px;margin:10px auto 0" hidden>لم أجد الخيار</button><button type="button" class="lt" id="adc">المتابعة في المتصفح</button>'+
+'<div class="st"><button type="button" class="big main" id="adg">أضف التطبيق إلى شاشتك</button><button type="button" class="big" id="ady" hidden>نعم، أضفته</button><button type="button" class="sec" id="adn" style="max-width:380px;margin:10px auto 0" hidden>لم أجد الخيار</button>'+
 '<svg class="ar" id="ada" hidden aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffd88a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>';
 document.body.insertBefore(a,$("st"));
 function face(k){$("adh").textContent=k==1?"أضف «أذكاري» إلى شاشتك":k==2?"هل أضفت التطبيق؟":"ثلاث خطوات فقط";
-$("ad1").hidden=$("adg").hidden=k!=1;$("ad2").hidden=$("ady").hidden=$("adn").hidden=k!=2;$("ad3").hidden=k!=3;$("adr").hidden=k==2;$("ada").toggleAttribute("hidden",!(k==3&&SF));$("adr").innerHTML=k==1?demo:row;$("adc").hidden=k==2}
-window.igShow=function(v){a.classList.toggle("on",!!v);a.setAttribute("aria-hidden",v?"false":"true");if(v)face(1)};
+$("ad1").hidden=$("adg").hidden=k!=1;$("ad2").hidden=$("ady").hidden=$("adn").hidden=k!=2;$("ad3").hidden=k!=3;$("adr").hidden=k==2;$("ada").toggleAttribute("hidden",!(k==3&&SF));$("adr").innerHTML=k==1?demo:row;if(k==3)$("adc").classList.add("v")}
+var xt=0;
+window.igShow=function(v){a.classList.toggle("on",!!v);a.setAttribute("aria-hidden",v?"false":"true");clearTimeout(xt);$("adc").classList.remove("v");if(v){face(1);xt=setTimeout(function(){$("adc").classList.add("v")},4000)}};
+// نافذة الأندرويد: علامة إغلاق بدل زر المتابعة
+var ic=$("ic");if(ic){ic.className="x";ic.textContent="✕";ic.setAttribute("aria-label","إغلاق");ic.parentNode.insertBefore(ic,ic.parentNode.firstChild)}
 $("adg").onclick=function(){if(!navigator.share){face(3);return}navigator.share({title:"أذكاري",url:location.origin+"/"}).then(function(){face(2)},function(e){face(e&&e.name=="AbortError"?2:3)})};
 $("ady").onclick=function(){put("adhkar-added","1");igDone();st("افتح «أذكاري» من أيقونته على شاشتك.")};$("adn").onclick=function(){face(3)};$("adc").onclick=function(){igDone()};
 // من أكّد الإضافة لا تظهر له الصفحة مرة أخرى
