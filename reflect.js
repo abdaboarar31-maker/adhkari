@@ -14,7 +14,7 @@ mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round
 return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
 age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
-function boot(){if(ON)return;ON=true;split();sheets();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
+function boot(){if(ON)return;ON=true;split();sheets();bell();var v2=document.createElement("script");v2.src="voice2.js";document.body.appendChild(v2);
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0 0 90px;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
@@ -75,6 +75,15 @@ var mo=new MutationObserver(sync);mo.observe(document.body,{attributes:true,attr
 Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
 var pv=document.querySelector("#sh .pv");if(pv)pv.remove()}
 var RC="rgb(27, 18, 28)";
+// تنبيه إلى زر الإشعارات: يتحرك الجرس ومعه كلمة صغيرة حتى تُفعّل الإشعارات
+function bell(){
+if(!("Notification" in window)||!("PushManager" in window)||Notification.permission!="default")return;
+var s=document.createElement("style"),b=$("enh"),t=document.createElement("span");
+s.textContent='#enh.ask{position:relative;background:#ffd88a;color:#14202a}#enh.ask .bell{animation:swing 1s ease-in-out infinite;animation-delay:.4s}@keyframes askb{0%,100%{box-shadow:0 0 0 0 rgba(255,216,138,.55)}60%{box-shadow:0 0 0 9px rgba(255,216,138,0)}}#enh.ask{animation:askb 2s infinite}'+
+'#enh .tip{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffd88a;color:#14202a;border-radius:13px;padding:3px 11px;font-size:12.5px;font-weight:600;line-height:20px}#enh .tip::before{content:"";position:absolute;bottom:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#ffd88a}.askon .vs{margin-top:42px}';
+document.head.appendChild(s);t.className="tip";t.textContent="فعّل الإشعارات";b.appendChild(t);b.classList.add("ask");$("v-home").classList.add("askon");
+function off(){if(Notification.permission=="default")return;clearInterval(k);b.classList.remove("ask");t.remove();$("v-home").classList.remove("askon");if(window.fit)fit()}
+var k=setInterval(off,1000)}
 // الأذكار الأساسية أولًا، وبقية الأذكار في جزء مستقل لمن أراد الزيادة
 var ESS={morning:[0,1,2,3,6,14],evening:[0,1,2,3,6,14,19],sleep:[0,1,2,3,9,10,11,14]},RN={morning:"الصباح",evening:"المساء",sleep:"النوم"};
 function num(n){return unit(n,"ذكر واحد","ذكران","أذكار","ذكرًا")}
