@@ -144,6 +144,7 @@ var f=last()&&n>=D[c].l[i][1];if(!f){seen=false;return}if(seen)return;seen=true;
 if(ESS[c])setTimeout(function(){if(seen&&document.body.dataset.v=="adhkar")end(true)},600);else if(/2$/.test(c))st("أتممت "+D[c].n+"، تقبّل الله منك.")};
 var nx=$("nx").onclick;$("nx").onclick=function(){if(last()&&ESS[c])end(n>=D[c].l[i][1]);else nx.apply(this,arguments)};
 i=0;n=0;show()}
-if(/#try\b/.test(location.href)){wr(KEY,"1");wr("adhkar-inv",null);wr("adhkar-added",null)}
+// رابط التجربة أُلغي: في المتصفح يعود التطبيق إلى النسخة العامة
+if(!SA&&rd(KEY))wr(KEY,null);
 if(rd(KEY)){boot();if(document.body.dataset.v=="home")fit()}
 })();
