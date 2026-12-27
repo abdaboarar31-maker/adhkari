@@ -1,0 +1,60 @@
+/* تأمّل: قِصَر العمر. نسخة تجربة مخفية: تظهر فقط بعد الضغط خمس مرات على رقم الإصدار في نافذة التفاصيل */
+(function(){
+var $=function(x){return document.getElementById(x)},ON=false,KEY="adhkar-reflect";
+function rd(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function wr(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+var taps=0,tm;
+$("vr").addEventListener("click",function(){clearTimeout(tm);tm=setTimeout(function(){taps=0},2500);if(++taps<5)return;taps=0;
+if(rd(KEY)){wr(KEY,null);st("أُخفي قسم «تأمّل».");setTimeout(function(){location.reload()},900);return}
+wr(KEY,"1");boot();$("sx").onclick();go("home");st("ظهر قسم «تأمّل» في الصفحة الرئيسية.")});
+function unit(n,a,b,c,d){return n==1?a:n==2?b:n%100>=3&&n%100<=10?n+" "+c:n+" "+d}
+// اليوم كألف سنة: كل سنة 1.44 دقيقة
+window.reflectCalc=function(y,now){var ok=y>=now-120&&y<=now,a=ok?now-y:0,min=Math.round(a*1.44),h=Math.floor(min/60),m=min%60,
+mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round((now-622)*.024);
+return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
+age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
+uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
+function boot(){if(ON)return;ON=true;
+var s=document.createElement("style");s.textContent=
+'#rbg{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
+'body[data-v="reflect"] #rbg{opacity:1}'+
+'.hm #rfb{grid-column:1/-1;height:min(54px,6.6dvh);justify-content:center;font-size:15px;font-weight:500}'+
+'#v-reflect{align-items:center;gap:0;text-align:center;color:#fff;scrollbar-width:none;line-height:1.5}'+
+'#v-reflect .ay{font:700 clamp(21px,3dvh,26px)/1.75 Amiri,serif;color:#ffe08f;text-wrap:balance;margin:0}'+
+'#v-reflect small{font-size:13px}'+
+'#rfa{position:relative;flex:none;width:min(350px,100%,44dvh);margin-top:min(20px,2dvh)}#rfa svg{display:block;overflow:visible;width:100%;height:auto}'+
+'#rfa .c{position:absolute;left:14%;right:14%;bottom:18%;font-size:15px}#rft{font-size:34px;font-weight:600;line-height:1.45;white-space:nowrap}#rft.l{font-size:min(23px,2.9dvh)}'+
+'#rfa .e{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}'+
+'#v-reflect .s{font-size:14px;margin-top:min(10px,1dvh)}#v-reflect .g{font-size:19px;font-weight:600;color:#ffe08f}'+
+'#v-reflect .u{margin-top:min(18px,1.6dvh);padding:7px 20px;border-radius:20px;background:rgba(24,18,46,.62)}#v-reflect .u b{display:block;font-size:17px;font-weight:600}'+
+'#v-reflect .f{margin-top:auto;width:100%;padding-top:10px}#v-reflect .y{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;margin-bottom:12px}#v-reflect .y label{flex:1;text-align:right}'+
+'#v-reflect .y button{width:48px;height:48px;border:0;border-radius:24px;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;cursor:pointer}'+
+'#ryr{width:96px;height:48px;text-align:center;border:1px solid rgba(255,255,255,.4);border-radius:24px;background:rgba(255,255,255,.18);color:#fff;font-size:19px;font-weight:600;-webkit-user-select:text;user-select:text}#ryr::placeholder{color:#e3dfe6;font-weight:400}'+
+'#v-reflect .f small{display:block;margin-top:10px}';
+document.head.appendChild(s);
+var bg=document.createElement("div");bg.id="rbg";$("scene").appendChild(bg);
+var b=document.createElement("button");b.id="rfb";b.dataset.v="reflect";
+b.innerHTML='<svg aria-hidden="true" width="40" height="28" viewBox="0 0 44 32" fill="none" stroke-linecap="round"><path d="M40 28A18 18 0 0 0 4 28" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="1 5"/><path d="M2 29H42" stroke="rgba(255,255,255,.75)" stroke-width="1.8"/><circle cx="35" cy="16" r="6" fill="#ffd88a"/></svg><span>تأمّل في قِصَر العمر</span>';
+var d=document.querySelector('.hm [data-v="dua"]');d.parentNode.insertBefore(b,d);
+var v=document.createElement("div");v.className="view";v.id="v-reflect";
+v.innerHTML='<p class="ay">﴿وَإِنَّ يَوْمًا عِندَ رَبِّكَ كَأَلْفِ سَنَةٍ مِّمَّا تَعُدُّونَ﴾</p><small>سورة الحج، 47</small>'+
+'<div id="rfa"><svg viewBox="0 0 350 184" fill="none" stroke-linecap="round" role="img" aria-label="مسار الشمس هو اليوم كله، وموضعها ما مضى من العمر"><path d="M325 180A150 150 0 0 0 25 180" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-dasharray="1 10"/><path id="rtr" d="M325 180A150 150 0 0 0 25 180" stroke="#ffd88a" stroke-width="5"/><path d="M6 180H344" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><g id="rsn"><circle r="24" fill="rgba(255,216,138,.28)"/><circle r="14" fill="#ffd88a"/></g></svg><div class="c"><div id="rag"></div><div id="rft"></div></div><div class="e"><span>أول اليوم</span><span>آخر اليوم</span></div></div>'+
+'<div class="s">إن كان اليوم كألف سنة، فهنا شمس عمرك تقريبًا</div><div class="g">فاغتنم ما بقي</div>'+
+'<div class="u"><small id="ruy"></small><b id="rut"></b></div>'+
+'<div class="f"><div class="y"><label for="ryr">سنة الميلاد</label><button type="button" id="rmi" aria-label="سنة أقل">−</button><input id="ryr" inputmode="numeric" maxlength="4" placeholder="السنة" autocomplete="off"><button type="button" id="rpl" aria-label="سنة أكثر">+</button></div><button type="button" class="big" id="rgo">ابدأ أذكارك</button><small>تأمّل في قِصَر العمر، والله أعلم</small></div>';
+$("v-card").parentNode.appendChild(v);
+$("ryr").value=rd("adhkar-by")||"";
+function draw(){var now=new Date().getFullYear(),r=reflectCalc(+$("ryr").value,now),t=Math.PI*r.a/1000;
+$("rag").textContent=r.age;$("rft").textContent=r.time;$("rft").className=r.time.length>9?"l":"";
+$("rtr").setAttribute("stroke-dasharray",(r.a*.4712).toFixed(1)+" 480");$("rtr").style.opacity=r.a?1:0;
+$("rsn").setAttribute("transform","translate("+(175+150*Math.cos(t)).toFixed(1)+" "+(180-150*Math.sin(t)).toFixed(1)+")");
+$("ruy").textContent="أمّة محمد ﷺ منذ الهجرة، "+r.uy;$("rut").textContent=r.ut+" تقريبًا";if(r.ok)wr("adhkar-by",$("ryr").value)}
+function add(k){return function(){var now=new Date().getFullYear(),y=+$("ryr").value;$("ryr").value=y>=now-120&&y<=now?Math.min(now,Math.max(now-120,y+k)):1995;draw()}}
+$("rmi").onclick=add(-1);$("rpl").onclick=add(1);
+$("ryr").oninput=function(){this.value=this.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,"");draw()};
+$("ryr").onkeydown=function(e){if(e.key=="Enter")this.blur()};
+$("rgo").onclick=function(){$("nw").click()};
+var old=window.go;window.go=function(x){old(x);var on=x=="reflect";v.classList.toggle("on",on);if(on){$("ttl").textContent="تأمّل";document.body.style.backgroundColor=document.documentElement.style.backgroundColor="rgb(27,18,28)";draw()}};
+}
+if(rd(KEY)){boot();if(document.body.dataset.v=="home")fit()}
+})();
