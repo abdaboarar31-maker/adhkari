@@ -14,7 +14,7 @@ mt=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة"),uh=Math.round
 return{ok:ok,a:a,time:!ok?"—":!a?"أقل من دقيقتين":!h?mt:(h==1?"ساعة":"ساعتان")+(m?" و"+mt:""),
 age:ok?"عمرك "+(a?unit(a,"سنة واحدة","سنتان","سنوات","سنة"):"أقل من سنة"):"اكتب سنة ميلادك",
 uy:unit(now-622,"","","سنوات","سنة"),ut:"يوم و"+unit(uh-24,"ساعة","ساعتان","ساعات","ساعة")}};
-function boot(){if(ON)return;ON=true;split();
+function boot(){if(ON)return;ON=true;split();sheets();
 var s=document.createElement("style");s.textContent=
 '#rbg{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(20,16,44,.45),rgba(20,16,44,.4) 52%,rgba(20,16,44,0) 62%,rgba(20,12,24,.55) 76%,rgba(20,12,24,.8)),url(card-set.jpg) 92% 50%/cover}'+
 'body[data-v="reflect"] #rbg{opacity:1}'+
@@ -57,6 +57,18 @@ $("ryr").onkeydown=function(e){if(e.key=="Enter")this.blur()};
 $("rgo").onclick=function(){$("nw").click()};
 var old=window.go;window.go=function(x){old(x);var on=x=="reflect";v.classList.toggle("on",on);if(on){$("ttl").textContent="تأمّل";document.body.style.backgroundColor=document.documentElement.style.backgroundColor="rgb(27,18,28)";draw()}};
 }
+// النوافذ بطاقات عائمة: لا فراغ أسفلها أيًّا كان ارتفاع الشاشة
+function sheets(){
+var s=document.createElement("style");s.textContent='.sheet{padding:0 10px var(--sb,10px)}.sheet .box{border-radius:28px;padding:18px 18px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}.sheet .box .lt{margin-bottom:-8px}';document.head.appendChild(s);
+// حين تنتهي الصفحة قبل حافة الشاشة لا حاجة إلى مسافة الأمان السفلية
+function gap(){var g=SA&&IOS&&innerHeight>innerWidth?screen.height-innerHeight:0;document.documentElement.style.setProperty("--sb",g>=20?"6px":"max(10px,calc(env(safe-area-inset-bottom,0px) - 8px))")}
+gap();addEventListener("resize",gap);
+// تعتيم لون ما تحت الصفحة مع النافذة
+var sv=null,dk="",B=document.body.style,H=document.documentElement.style;
+function sync(){var o=!!document.querySelector(".sheet.on");
+if(o&&sv==null){sv=B.backgroundColor;var m=(getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[0,0,0]).slice(0,3);B.backgroundColor="rgb("+m.map(function(x){return Math.round(x*.55)}).join(",")+")";H.backgroundColor=B.backgroundColor;dk=B.backgroundColor}
+else if(!o&&sv!=null){if(B.backgroundColor==dk)B.backgroundColor=H.backgroundColor=sv;sv=null}}
+var mo=new MutationObserver(sync);Array.prototype.forEach.call(document.querySelectorAll(".sheet"),function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})})}
 // الأذكار الأساسية أولًا، وبقية الأذكار في جزء مستقل لمن أراد الزيادة
 var ESS={morning:[0,1,2,3,6,14],evening:[0,1,2,3,6,14,19],sleep:[0,1,2,3,9,10,11,14]},RN={morning:"الصباح",evening:"المساء",sleep:"النوم"};
 function num(n){return unit(n,"ذكر واحد","ذكران","أذكار","ذكرًا")}
