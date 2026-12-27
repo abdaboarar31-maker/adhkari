@@ -77,13 +77,14 @@ var pv=document.querySelector("#sh .pv");if(pv)pv.remove()}
 var RC="rgb(27, 18, 28)";
 // صفحة الإضافة إلى الشاشة على الآيفون. لا يسمح النظام للموقع بفتح قائمة الإضافة، فالخطوات بصور الأزرار
 function install(){
-var T=["إضافة إلى الشاشة الرئيسية","مشاركة"],LD="rtl",
+// العربية دائمًا، وتحتها لغة الهاتف كما تظهر في قائمته
+var T=["إضافة إلى الشاشة الرئيسية","مشاركة"],T2={he:["הוסף למסך הבית","שתף","הוסף"],ar:["","",""]}[(navigator.language||"ar").slice(0,2)]||["Add to Home Screen","Share","Add"],
 SF=/Version\/(\d+)/.test(UA)&&!/CriOS|FxiOS|EdgiOS|GSA/.test(UA)&&/iPhone/.test(UA),N26=SF&&+UA.match(/Version\/(\d+)/)[1]>=26;
 var s=document.createElement("style");s.textContent='#ad{position:fixed;inset:0;z-index:40;display:none;color:#fff;text-align:center;background:linear-gradient(rgba(14,12,34,.66),rgba(14,12,34,.56) 45%,rgba(14,12,34,.92)),url(card-set.jpg) 92% 50%/cover #1b1424}#ad.on{display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px calc(env(safe-area-inset-bottom,0px) + 10px);overflow-y:auto}'+
 '#ad .ico{width:84px;height:84px;border-radius:20px;box-shadow:0 12px 34px rgba(0,0,0,.45);margin-top:min(3dvh,24px);animation:adi 6s infinite}#ad h2{font:600 24px/1.5 "Readex Pro",Tahoma,sans-serif;color:#fff;margin:14px 0 2px}#ad p{font-size:15px;line-height:1.75;color:#ece6f2;max-width:330px}'+
 '#ad ol{list-style:none;padding:0;margin:16px 0 0;width:100%;max-width:350px;display:grid;gap:10px}#ad li{border-radius:20px;padding:11px 14px 13px;background:rgba(255,255,255,.12);border:2px solid transparent;text-align:right;font-size:15.5px;font-weight:500;line-height:1.7;animation:adl 6s infinite}#ad li:nth-child(2){animation-delay:2s}#ad li:nth-child(3){animation-delay:4s}'+
 '#ad .t{display:flex;align-items:center;gap:10px}#ad .t b{flex:none;width:26px;height:26px;border-radius:50%;background:#ffd88a;color:#14202a;display:grid;place-items:center;font-weight:600;font-size:14px}'+
-'#ad .k{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;color:#111;border-radius:12px;padding:9px 14px;margin-top:8px;font:500 16px -apple-system,system-ui,"Readex Pro",sans-serif}#ad .k.c{width:46px;height:46px;border-radius:23px;padding:0;margin:0 auto 0 0;justify-content:center;flex:none}#ad .k svg{flex:none}'+
+'#ad .k{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;color:#111;border-radius:12px;padding:9px 14px;margin-top:8px;font:500 16px -apple-system,system-ui,"Readex Pro",sans-serif}#ad .k.c{width:46px;height:46px;border-radius:23px;padding:0;margin:0 auto 0 0;justify-content:center;flex:none}#ad .k svg{flex:none}#ad .k span{line-height:1.45}#ad .k small{display:block;text-align:right;font-size:15px;font-weight:600;color:#0f4a45}'+
 '#ad .st{width:100%;margin-top:auto;padding-top:14px}#ad .sec{max-width:350px;margin:0 auto}#ad .ar{display:block;margin:8px auto 0;animation:adb 1.1s ease-in-out infinite}@keyframes adb{50%{transform:translateY(8px)}}@keyframes adl{0%,30%{background:rgba(255,216,138,.24);border-color:#ffd88a}36%,96%{background:rgba(255,255,255,.12);border-color:transparent}100%{background:rgba(255,216,138,.24);border-color:#ffd88a}}@keyframes adi{0%,90%{transform:none}95%{transform:scale(1.1)}100%{transform:none}}'+
 '#adc{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:16px;opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer}#adc.v{opacity:.6;pointer-events:auto}'+
 '@media (max-height:640px){#ad .ico{width:54px;height:54px;border-radius:13px;margin-top:0}#ad h2{margin-top:6px;font-size:21px}#ad p{font-size:14px}#ad.on{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}#ad ol{gap:7px;margin-top:10px}#ad li{padding:7px 12px 9px;font-size:14.5px}#ad .k{margin-top:5px;padding:7px 12px}#ad .k.c{width:38px;height:38px;margin-top:0}#ad .st{padding-top:8px}#ad .sec{height:44px}#ad .ar{height:26px}}';
@@ -92,9 +93,9 @@ var plus='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fil
 shr='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M8 7.500l4-4 4 4M7.500 10.500H5V21h14V10.500h-2.500"/></svg>',
 dots='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 function chip(x){return '<div class="k c">'+x+'</div>'}
-function line(t,x){return '<div class="k" dir="'+LD+'"><span>'+t+'</span>'+x+'</div>'}
-var add=["انزل في القائمة، ثم اضغط:","",line(T[0],plus)],fin=["اضغط «إضافة»، ثم افتح التطبيق من أيقونته.","",""],
-L=N26?[["اضغط هذا الزر أسفل الشاشة:",chip(dots),""],["ثم اضغط:","",line(T[1],shr)],add]:[[SF?"اضغط هذا الزر أسفل الشاشة:":"اضغط هذا الزر في شريط المتصفح:",chip(shr),""],add,fin],
+function line(q,x){return '<div class="k"><span>'+T[q]+(T2[q]?'<small dir="auto">'+T2[q]+'</small>':"")+'</span>'+x+'</div>'}
+var add=["انزل في القائمة، ثم اضغط:","",line(0,plus)],fin=["اضغط «إضافة»"+(T2[2]?" <bdi>("+T2[2]+")</bdi>":"")+"، ثم افتح التطبيق من أيقونته.","",""],
+L=N26?[["اضغط هذا الزر أسفل الشاشة:",chip(dots),""],["ثم اضغط:","",line(1,shr)],add]:[[SF?"اضغط هذا الزر أسفل الشاشة:":"اضغط هذا الزر في شريط المتصفح:",chip(shr),""],add,fin],
 a=document.createElement("div");a.id="ad";a.setAttribute("role","dialog");a.setAttribute("aria-label","إضافة التطبيق إلى الشاشة");a.setAttribute("aria-hidden","true");
 a.innerHTML='<button type="button" id="adc" aria-label="إغلاق">✕</button><img class="ico" src="icon-192.png" alt="شعار أذكاري"><h2>أضف «أذكاري» إلى شاشتك</h2><p>ليصلك التذكير بأذكارك. ثلاث ضغطات فقط:</p><ol>'+
 L.map(function(x,q){return '<li><div class="t"><b>'+(q+1)+'</b><span>'+x[0]+'</span>'+x[1]+'</div>'+x[2]+'</li>'}).join("")+'</ol>'+
